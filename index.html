@@ -1,1 +1,1908 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="font-md">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>108課綱學測生物總複習平台｜GSAT Biology Ultimate Pro</title>
+<style>
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #e2e8f0;
+  --text: #0f172a;
+  --text-2: #475569;
+  --text-3: #64748b;
+  --border: #cbd5e1;
+  --border-soft: #e2e8f0;
+  --primary: #059669;
+  --primary-soft: #d1fae5;
+  --blue: #0284c7;
+  --blue-soft: #e0f2fe;
+  --indigo: #4f46e5;
+  --indigo-soft: #eef2ff;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --rose: #e11d48;
+  --rose-soft: #ffe4e6;
+  --purple: #7c3aed;
+  --purple-soft: #f3e8ff;
+  --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 14px 34px rgba(15, 23, 42, 0.14);
+  --radius: 16px;
+  --fs-body: 14px;
+  --fs-item: 13.5px;
+  --fs-tbl: 13px;
+  --fs-q: 15px;
+}
+html.font-sm { --fs-body: 12.5px; --fs-item: 12.5px; --fs-tbl: 12px; --fs-q: 13.5px; }
+html.font-md { --fs-body: 14px; --fs-item: 13.5px; --fs-tbl: 13px; --fs-q: 15px; }
+html.font-lg { --fs-body: 16.5px; --fs-item: 16px; --fs-tbl: 15px; --fs-q: 17px; }
 
+html.dark {
+  --bg: #020617;
+  --surface: #0f172a;
+  --surface-2: #1e293b;
+  --surface-3: #334155;
+  --text: #f8fafc;
+  --text-2: #cbd5e1;
+  --text-3: #94a3b8;
+  --border: #334155;
+  --border-soft: #1e293b;
+  --primary: #10b981;
+  --primary-soft: rgba(16, 185, 129, 0.18);
+  --blue: #38bdf8;
+  --blue-soft: rgba(56, 189, 248, 0.16);
+  --indigo: #818cf8;
+  --indigo-soft: rgba(129, 140, 248, 0.18);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.16);
+  --rose: #fb7185;
+  --rose-soft: rgba(251, 113, 133, 0.16);
+  --purple: #c084fc;
+  --purple-soft: rgba(192, 132, 252, 0.16);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.65);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  font-size: var(--fs-body);
+  background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden;
+  transition: background 0.2s, color 0.2s;
+  user-select: none; -webkit-user-select: none; -moz-user-select: none; -webkit-touch-callout: none;
+}
+button, input, select { font-family: inherit; color: inherit; }
+input, textarea, select { user-select: text; -webkit-user-select: text; -webkit-touch-callout: default; }
+button { cursor: pointer; border: none; background: none; }
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.45); border-radius: 99px; }
+
+/* TOPBAR */
+.topbar {
+  position: sticky; top: 0; z-index: 45;
+  background: var(--surface); border-bottom: 1px solid var(--border-soft);
+  box-shadow: var(--shadow);
+}
+.topbar-main {
+  max-width: 1380px; margin: 0 auto; padding: 8px 14px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; }
+.hamburger {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--border-soft); font-size: 16px;
+}
+.brand-logo {
+  width: 36px; height: 36px; border-radius: 11px;
+  background: linear-gradient(135deg, #059669, #0284c7);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 19px; color: #fff; box-shadow: 0 4px 10px rgba(5,150,105,0.3);
+}
+.brand-title { font-weight: 900; font-size: 15px; line-height: 1.15; }
+.brand-sub { font-size: 11px; color: var(--text-3); font-weight: 700; }
+
+.top-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.search-box {
+  display: flex; align-items: center; background: var(--surface-2);
+  border: 1px solid var(--border-soft); border-radius: 99px; padding: 4px 10px; width: 185px;
+}
+.search-box input { border: none; background: none; outline: none; font-size: 12.5px; width: 100%; padding: 2px 6px; }
+.search-clr { font-size: 12px; color: var(--text-3); font-weight: 900; padding: 2px 4px; }
+
+.pomo-pill {
+  padding: 5px 11px; border-radius: 99px; font-size: 12px; font-weight: 800;
+  background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(217,119,6,0.35);
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+}
+.pomo-pill.running { background: var(--rose-soft); color: var(--rose); border-color: var(--rose); }
+
+.focus-panel { border-top: 1px solid var(--border-soft); background: var(--surface-2); padding: 12px 14px; }
+.focus-panel-inner { max-width: 1380px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 768px) { .focus-panel-inner { grid-template-columns: 1fr 1.5fr; } }
+.focus-box { background: var(--surface); border: 1px solid var(--border-soft); border-radius: 12px; padding: 11px 14px; }
+
+.font-switch, .mode-switch {
+  display: inline-flex; background: var(--surface-2); border: 1px solid var(--border-soft);
+  border-radius: 99px; padding: 2px;
+}
+.font-btn, .mode-btn { padding: 4px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 800; color: var(--text-2); transition: 0.15s; }
+.font-btn.active { background: var(--indigo); color: #fff; }
+.mode-btn.active { background: var(--primary); color: #fff; }
+.icon-btn {
+  padding: 5px 11px; border-radius: 99px; font-size: 12px; font-weight: 800;
+  background: var(--surface-2); border: 1px solid var(--border-soft); white-space: nowrap;
+}
+.icon-btn:hover { background: var(--surface-3); }
+
+/* DESKTOP SUBNAV */
+.desk-subnav { display: none; border-top: 1px solid var(--border-soft); background: var(--surface-2); }
+.desk-subnav-inner {
+  max-width: 1380px; margin: 0 auto; padding: 7px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-tab {
+  padding: 6px 13px; border-radius: 10px; font-size: 13px; font-weight: 800;
+  color: var(--text-2); transition: 0.15s; display: inline-flex; align-items: center;
+}
+.nav-tab:hover { background: var(--surface); color: var(--text); }
+.nav-tab.active { background: var(--primary); color: #fff; box-shadow: 0 3px 10px rgba(5,150,105,0.28); }
+.fav-badge {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px;
+  padding: 0 5px; border-radius: 99px; font-size: 10.5px; font-weight: 900;
+  background: var(--amber); color: #fff; margin-left: 5px;
+}
+
+/* DRAWER (MOBILE) */
+.drawer-bg { position: fixed; inset: 0; z-index: 70; background: rgba(2,6,23,0.6); }
+.drawer {
+  position: fixed; top: 0; left: 0; bottom: 0; width: 280px; max-width: 82vw; z-index: 75;
+  background: var(--surface); border-right: 1px solid var(--border-soft);
+  padding: 14px; overflow-y: auto; box-shadow: var(--shadow-lg);
+}
+
+/* LAYOUT */
+.container { max-width: 1380px; margin: 0 auto; padding: 14px 14px 86px; }
+.hidden { display: none !important; }
+.know-layout { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+.know-sidebar { display: none; }
+.toc-item {
+  width: 100%; text-align: left; padding: 6px 9px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  color: var(--text-2); display: flex; align-items: center; justify-content: space-between; gap: 6px; transition: 0.15s;
+}
+.toc-item:hover { background: var(--primary-soft); color: var(--primary); }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border-soft);
+  border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px;
+}
+.hero-bar {
+  background: linear-gradient(135deg, #064e3b, #0284c7); color: #fff;
+  border-radius: var(--radius); padding: 16px 18px; margin-bottom: 14px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.hero-bar h1 { font-size: 18px; font-weight: 900; }
+.hero-bar p { font-size: 12.5px; opacity: 0.9; margin-top: 2px; }
+
+.chip-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; -webkit-overflow-scrolling: touch; }
+.chip {
+  flex-shrink: 0; padding: 7px 13px; border-radius: 11px;
+  background: var(--surface); border: 1px solid var(--border-soft);
+  font-size: 12px; font-weight: 800; color: var(--text-2); transition: 0.15s;
+}
+.chip:hover { border-color: var(--primary); }
+.chip.active { background: var(--text); color: var(--surface); border-color: var(--text); }
+
+.btn-pill {
+  padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 800;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text); transition: 0.15s; white-space: nowrap;
+}
+.btn-pill:hover { background: var(--surface-3); }
+.btn-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-primary {
+  padding: 8px 15px; border-radius: 10px; font-size: 13px; font-weight: 800;
+  background: var(--primary); color: #fff; transition: 0.15s; white-space: nowrap;
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.seg-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg-btn {
+  padding: 5px 10px; border-radius: 9px; font-size: 12px; font-weight: 700;
+  background: var(--surface); border: 1px solid var(--border-soft); color: var(--text-2); transition: 0.15s;
+}
+.seg-btn:hover { border-color: var(--primary); color: var(--primary); }
+.seg-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.prog-bar { width: 100%; height: 9px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #059669, #0284c7); transition: width 0.3s; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.stat-box { background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: 11px; padding: 9px 11px; }
+.stat-box .k { font-size: 11px; color: var(--text-3); font-weight: 700; }
+.stat-box .v { font-size: 14px; font-weight: 900; color: var(--primary); margin-top: 2px; }
+
+/* MINI-WINDOW SYSTEM */
+.mw-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.mini-win {
+  background: var(--surface-2); border: 1px solid var(--border-soft);
+  border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+}
+.mw-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 12px; border-bottom: 1px solid var(--border-soft); background: var(--surface);
+}
+.mw-bar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.mw-dots {
+  display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+  padding: 6px 8px; margin: -6px -4px -6px -6px; border-radius: 8px; cursor: pointer; transition: 0.15s;
+}
+.mw-dots:hover { background: var(--surface-3); transform: scale(1.06); }
+.mw-dots span { width: 9px; height: 9px; border-radius: 50%; display: block; }
+.mw-dots .d1 { background: #ef4444; }
+.mw-dots .d2 { background: #f59e0b; }
+.mw-dots .d3 { background: #10b981; }
+
+.mw-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 800; white-space: nowrap;
+}
+.mw-badge.core { background: var(--primary-soft); color: var(--primary); }
+.mw-badge.form { background: var(--purple-soft); color: var(--purple); }
+.mw-badge.trap { background: var(--rose-soft); color: var(--rose); }
+.mw-badge.mech { background: var(--indigo-soft); color: var(--indigo); }
+.mw-badge.exp  { background: var(--blue-soft); color: var(--blue); }
+
+.mw-zoom-btn {
+  padding: 4px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 800;
+  border: 1px solid var(--border-soft); background: var(--surface-2); color: var(--text-2); transition: 0.15s; white-space: nowrap;
+}
+.mw-zoom-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+
+.fav-btn {
+  padding: 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 800;
+  border: 1px solid var(--border-soft); background: var(--surface-2); color: var(--text-3); transition: 0.15s; flex-shrink: 0; line-height: 1;
+}
+.fav-btn:hover { border-color: var(--amber); color: var(--amber); }
+.fav-btn.active { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+
+.mw-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.mw-item {
+  display: flex; align-items: flex-start; gap: 9px; background: var(--surface);
+  border: 1px solid var(--border-soft); border-radius: 9px; padding: 8px 10px;
+  font-size: var(--fs-item); line-height: 1.55; transition: border-color 0.15s, box-shadow 0.15s;
+}
+.mw-idx {
+  flex-shrink: 0; width: 20px; height: 20px; border-radius: 6px;
+  background: var(--primary-soft); color: var(--primary);
+  font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 2px;
+}
+.mw-item.trap-item .mw-idx { background: var(--rose-soft); color: var(--rose); }
+.mw-item.form-item .mw-idx { background: var(--purple-soft); color: var(--purple); }
+.mw-item.exp-item  .mw-idx { background: var(--blue-soft); color: var(--blue); }
+.mw-text { flex: 1; min-width: 0; word-break: break-word; }
+.mw-text strong { color: var(--text); font-weight: 800; }
+
+/* 簡化模式 + 單條點擊揭曉 */
+.mini-win.simplified .mw-dots { background: var(--primary-soft); }
+.mini-win.simplified .mw-item { cursor: pointer; align-items: center; }
+.mini-win.simplified .mw-item:hover { border-color: var(--primary); }
+.mini-win.simplified .mw-item:not(.revealed) .mw-colon,
+.mini-win.simplified .mw-item:not(.revealed) .mw-desc { display: none; }
+.mini-win.simplified .mw-item:not(.revealed)::after {
+  content: '👁️ 點擊揭曉'; font-size: 10.5px; font-weight: 700; color: var(--primary);
+  background: var(--primary-soft); padding: 2px 8px; border-radius: 99px; flex-shrink: 0;
+}
+.mini-win.simplified .mw-item.revealed {
+  align-items: flex-start; border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.24);
+}
+
+/* SVG STAGE & SIMULATORS */
+.svg-stage { background: #0b1120; border: 1px solid #1e293b; border-radius: 14px; padding: 10px; color: #f8fafc; }
+.svg-stage-title { font-size: 12px; font-weight: 800; color: #94a3b8; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+.svg-stage svg { width: 100%; height: auto; display: block; }
+.dual-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
+.ctrl-box { background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: 13px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.ctrl-row label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 800; margin-bottom: 4px; }
+.ctrl-row input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+/* PUNNETT & TABLES */
+.tbl-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-soft); }
+.cmp-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--fs-tbl); min-width: 540px; }
+.cmp-table th, .cmp-table td { padding: 9px 11px; border-bottom: 1px solid var(--border-soft); border-right: 1px solid var(--border-soft); text-align: left; }
+.cmp-table thead th { background: var(--surface-2); font-weight: 900; color: var(--text); }
+.cmp-table th:first-child, .cmp-table td:first-child {
+  position: sticky; left: 0; z-index: 2; background: var(--surface-2); font-weight: 800; color: var(--primary);
+  box-shadow: 2px 0 6px rgba(0,0,0,0.06);
+}
+.punnett { width: 100%; border-collapse: collapse; text-align: center; font-size: 13px; font-weight: 800; }
+.punnett th, .punnett td { border: 1px solid var(--border); padding: 8px; }
+.punnett th { background: var(--surface-2); color: var(--primary); }
+
+/* O/X FLASHCARDS */
+.fc-wrap { max-width: 720px; margin: 0 auto; }
+.fc-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.fc-card { background: var(--surface); border: 2px solid var(--border-soft); border-radius: 20px; padding: 20px 18px; box-shadow: var(--shadow-lg); }
+.fc-card.res-ok { border-color: var(--primary); }
+.fc-card.res-bad { border-color: var(--rose); }
+.fc-q { font-size: 17px; font-weight: 800; line-height: 1.65; margin: 14px 0 18px; min-height: 74px; }
+.fc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ox-btn { padding: 15px 12px; border-radius: 14px; font-size: 16px; font-weight: 900; display: flex; align-items: center; justify-content: center; gap: 8px; border: 2px solid transparent; transition: 0.15s; }
+.ox-btn.btn-o { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+.ox-btn.btn-o:hover:not(:disabled) { background: var(--primary); color: #fff; }
+.ox-btn.btn-x { background: var(--rose-soft); color: var(--rose); border-color: var(--rose); }
+.ox-btn.btn-x:hover:not(:disabled) { background: var(--rose); color: #fff; }
+.ox-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.fc-next-btn { width: 100%; margin-top: 14px; padding: 12px; border-radius: 12px; background: var(--primary); color: #fff; font-size: 15px; font-weight: 900; }
+
+/* CALCULATORS */
+.field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.field label { display: block; font-size: 12px; font-weight: 800; color: var(--text-2); margin-bottom: 4px; }
+.field input, .field select { width: 100%; padding: 8px 10px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border); font-size: 14px; font-weight: 700; outline: none; }
+.calc-steps { background: var(--surface-2); border-left: 4px solid var(--primary); border-radius: 9px; padding: 10px 12px; font-size: 13px; color: var(--text-2); margin-top: 10px; }
+
+/* QUIZ & MOCK EXAM */
+.q-opt { width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border-soft); background: var(--surface-2); font-size: var(--fs-item); font-weight: 700; margin-bottom: 7px; transition: 0.15s; }
+.q-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+.q-opt.selected { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+.q-opt.ok { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+.q-opt.bad { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); }
+.mock-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+.mock-num { padding: 7px; border-radius: 8px; font-size: 12px; font-weight: 900; background: var(--surface-2); border: 1px solid var(--border-soft); }
+.mock-num.done { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+.mock-num.cur { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ZOOM MODAL */
+.modal-bg { position: fixed; inset: 0; z-index: 80; background: rgba(2, 6, 23, 0.72); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; max-width: 680px; width: 100%; max-height: 86vh; overflow-y: auto; padding: 16px; box-shadow: var(--shadow-lg); }
+
+/* MOBILE BOTTOM NAV */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: var(--surface);
+  border-top: 1px solid var(--border-soft); display: grid; grid-template-columns: repeat(6, 1fr);
+  height: 62px; box-shadow: 0 -4px 14px rgba(0,0,0,0.06);
+}
+.bnav-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10.5px; font-weight: 800; color: var(--text-3); }
+.bnav-btn .ico { font-size: 17px; line-height: 1; }
+.bnav-btn.active { color: var(--primary); }
+
+@media (min-width: 768px) {
+  .dual-grid { grid-template-columns: 1fr 1fr; }
+  .mw-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat-grid.four { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 1024px) {
+  .hamburger { display: none; }
+  .desk-subnav { display: block; }
+  .bottom-nav { display: none; }
+  .container { padding: 18px 18px 40px; }
+  .know-layout { grid-template-columns: 245px 1fr; }
+  .know-sidebar {
+    display: block; position: sticky; top: 112px; max-height: calc(100vh - 130px);
+    overflow-y: auto; background: var(--surface); border: 1px solid var(--border-soft);
+    border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow);
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE DRAWER -->
+<div id="drawerBg" class="drawer-bg hidden" onclick="toggleDrawer(false)"></div>
+<aside id="mobileDrawer" class="drawer hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+    <strong style="font-size:14px;">🧬 18 講章節目錄</strong>
+    <button class="btn-pill" onclick="toggleDrawer(false)">✕ 關閉</button>
+  </div>
+  <div id="drawerToc"></div>
+</aside>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-main">
+    <div class="brand-wrap">
+      <button class="hamburger" onclick="toggleDrawer(true)" title="開啟章節目錄">☰</button>
+      <div class="brand-logo">🧬</div>
+      <div>
+        <div class="brand-title">學測生物總複習</div>
+        <div class="brand-sub">108課綱 GSAT Bio Pro</div>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <div class="search-box">
+        <span>🔍</span>
+        <input id="globalSearch" type="text" placeholder="搜尋知識、比較、題庫..." oninput="onGlobalSearch(this.value)">
+        <button id="searchClr" class="search-clr hidden" onclick="clearSearch()">✕</button>
+      </div>
+      <button id="pomoPill" class="pomo-pill" onclick="toggleFocusPanel()" title="點擊展開 1/22 學測倒數與番茄鐘">
+        <span id="pomoPillTxt">📅 1/22 學測倒數 -- 天 ｜ 🍅 25:00</span>
+      </button>
+      <div class="font-switch" title="切換全站字體大小">
+        <button id="fs-sm" class="font-btn" onclick="setFontSize('sm')">A-</button>
+        <button id="fs-md" class="font-btn active" onclick="setFontSize('md')">A</button>
+        <button id="fs-lg" class="font-btn" onclick="setFontSize('lg')">A+</button>
+      </div>
+      <div class="mode-switch">
+        <button id="modeQuick" class="mode-btn" onclick="setMode('quick')">⚡快速複習</button>
+        <button id="modeDeep" class="mode-btn active" onclick="setMode('deep')">📖深度詳讀</button>
+      </div>
+      <button id="themeBtn" class="icon-btn" onclick="toggleTheme()">🌙 深色實驗室</button>
+    </div>
+  </div>
+
+  <!-- COLLAPSIBLE FOCUS PANEL -->
+  <div id="focusPanel" class="focus-panel hidden">
+    <div class="focus-panel-inner">
+      <div class="focus-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong style="font-size:13.5px;">📅 1/22 學測倒數計時</strong>
+          <span id="examDaysBig" class="mw-badge core">剩餘 -- 天</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--text-2);">
+          <label for="examDateInput" style="font-weight:700;">自訂目標日：</label>
+          <input id="examDateInput" type="date" style="padding:4px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);font-weight:700;" onchange="setExamDate(this.value)">
+          <button class="btn-pill" style="padding:3px 9px;font-size:11px;" onclick="setExamDate('2027-01-22')">重置 1/22</button>
+        </div>
+      </div>
+      <div class="focus-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+          <strong style="font-size:13.5px;">🍅 專注番茄鐘 <span id="pomoTimeBig" style="color:var(--rose);font-size:16px;margin-left:6px;">25:00</span></strong>
+          <span id="pomoCountLbl" class="mw-badge core">今日完成：0 顆 🍅</span>
+        </div>
+        <div class="prog-bar" style="margin-bottom:8px;height:7px;"><div id="pomoProgFill" class="prog-fill" style="width:100%;background:linear-gradient(90deg,#f59e0b,#e11d48);"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+          <div class="seg-group">
+            <button id="pm-25" class="seg-btn active" onclick="setPomoPreset(25)">🍅 25分專注</button>
+            <button id="pm-5" class="seg-btn" onclick="setPomoPreset(5)">☕ 5分短休</button>
+            <button id="pm-15" class="seg-btn" onclick="setPomoPreset(15)">🌙 15分長休</button>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button id="pomoStartBtn" class="btn-primary" style="padding:5px 12px;font-size:12px;" onclick="togglePomoTimer()">▶ 開始</button>
+            <button class="btn-pill" onclick="resetPomoTimer()">🔄 重置</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESKTOP 6-TAB SUBNAV -->
+  <div class="desk-subnav">
+    <div class="desk-subnav-inner">
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-tab="know" onclick="switchTab('know')">📚 知識全覽 (18講)</button>
+        <button class="nav-tab" data-tab="sim" onclick="switchTab('sim')">📊 互動圖表 (12組)</button>
+        <button class="nav-tab" data-tab="lab" onclick="switchTab('lab')">🔥 特訓室 (4大魔王)</button>
+        <button class="nav-tab" data-tab="cmp" onclick="switchTab('cmp')">⚖️ 比較大全 (18組)</button>
+        <button class="nav-tab" data-tab="quiz" onclick="switchTab('quiz')">✍️ 題庫中心 (45題+模考)</button>
+        <button class="nav-tab" data-tab="fav" onclick="switchTab('fav')">⭐ 收藏夾<span id="deskFavBadge" class="fav-badge">0</span></button>
+      </nav>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span id="deskMasterBadge" class="mw-badge core">精熟 0/18</span>
+        <button id="globalSimpBtn" class="btn-pill" onclick="toggleAllSimplify()">🙈 一鍵全部簡化</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- TAB 1: 📚 知識全覽 -->
+  <section id="sec-know">
+    <div class="hero-bar">
+      <div>
+        <h1>📚 108課綱必修生物｜六大單元 18 講知識全覽</h1>
+        <p>點擊小視窗左上角「紅橘綠三點」進入遮字背誦，簡化後點擊單條即可單獨揭曉答案！</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div style="min-width:170px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:4px;">
+            <span>精熟進度</span><span id="masterTxt">0 / 18 講 (0%)</span>
+          </div>
+          <div class="prog-bar"><div id="masterFill" class="prog-fill" style="width:0%"></div></div>
+        </div>
+        <button class="btn-pill" onclick="toggleAllSimplify()">🙈 一鍵簡化/展開</button>
+      </div>
+    </div>
+
+    <div id="knowUnitChips" class="chip-row"></div>
+    <div class="know-layout">
+      <aside class="know-sidebar">
+        <div style="font-size:12.5px;font-weight:900;color:var(--primary);margin-bottom:8px;">📑 18 講快速跳轉</div>
+        <div id="deskToc"></div>
+      </aside>
+      <div id="knowList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 📊 互動科學模擬器 (12組) -->
+  <section id="sec-sim" class="hidden">
+    <div class="hero-bar" style="background:linear-gradient(135deg,#0f172a,#0284c7);">
+      <div>
+        <h1>📊 12 組純 SVG 生物互動模擬器</h1>
+        <p>顯微鏡、滲透壓、酵素活性、光合呼吸、細胞週期、龐氏棋盤、中心法則、重組 DNA、天擇、演化樹、病毒對照與族群成長！</p>
+      </div>
+    </div>
+    <div id="simChips" class="chip-row"></div>
+    <div id="simStage"></div>
+  </section>
+
+  <!-- TAB 3: 🔥 四大魔王實戰特訓室 -->
+  <section id="sec-lab" class="hidden">
+    <div class="hero-bar" style="background:linear-gradient(135deg,#7c2d12,#be123c);">
+      <div>
+        <h1>🔥 學測生物｜四大魔王實戰特訓室</h1>
+        <p>專攻最容易失分的動態與推理題：分裂對決盤、5 關家族譜系診斷、30 題 O/X 陷阱閃卡、5 組驗算機與黃金數字！</p>
+      </div>
+    </div>
+    <div class="chip-row">
+      <button class="chip active" data-sub="div" onclick="switchLab('div')">🧬 分裂對決盤</button>
+      <button class="chip" data-sub="ped" onclick="switchLab('ped')">🩸 家族譜系診斷 (5關)</button>
+      <button class="chip" data-sub="ox" onclick="switchLab('ox')">⚡ 陷阱 O/X 閃卡 (30題)</button>
+      <button class="chip" data-sub="calc" onclick="switchLab('calc')">📐 公式驗算 ＆ 黃金數字</button>
+    </div>
+
+    <!-- LAB 1: 分裂對決盤 -->
+    <div id="lab-div">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h2 style="font-size:15.5px;font-weight:900;">🧬 有絲分裂 vs 減數分裂｜2n = 4 染色體同步對照盤</h2>
+          <span id="divStageBadge" class="mw-badge core">階段 1：間期 G1</span>
+        </div>
+        <div class="dual-grid">
+          <div class="svg-stage">
+            <div class="svg-stage-title"><span>左盤：有絲分裂 (Mitosis)</span><span id="mitInfo" style="color:#34d399;">2n=4, 2a</span></div>
+            <svg id="mitSvg" viewBox="0 0 380 230"></svg>
+          </div>
+          <div class="svg-stage">
+            <div class="svg-stage-title"><span>右盤：減數分裂 (Meiosis I & II)</span><span id="meiInfo" style="color:#38bdf8;">2n=4, 2a</span></div>
+            <svg id="meiSvg" viewBox="0 0 380 230"></svg>
+          </div>
+        </div>
+        <div class="ctrl-box" style="margin-bottom:12px;">
+          <div class="ctrl-row">
+            <label><span>⏱️ 拖曳切換 6 大關鍵分裂時期</span><span id="divStepLbl" style="color:var(--primary);">1. 間期 G1（複製前）</span></label>
+            <input id="divSlider" type="range" min="0" max="5" step="1" value="0" oninput="renderDivLab(+this.value)">
+            <div class="seg-group" style="margin-top:6px;">
+              <button class="seg-btn" onclick="renderDivLab(0)">1. 間期 G1</button>
+              <button class="seg-btn" onclick="renderDivLab(1)">2. S期複製後</button>
+              <button class="seg-btn" onclick="renderDivLab(2)">3. 中期 / 減I中</button>
+              <button class="seg-btn" onclick="renderDivLab(3)">4. 後期 / 減I後</button>
+              <button class="seg-btn" onclick="renderDivLab(4)">5. 末期 / 減I末</button>
+              <button class="seg-btn" onclick="renderDivLab(5)">6. 子細胞 / 減II末</button>
+            </div>
+          </div>
+        </div>
+        <div id="divStats" class="stat-grid four"></div>
+      </div>
+      <div id="divTipsRoot"></div>
+    </div>
+
+    <!-- LAB 2: 家族譜系診斷室 (5關) -->
+    <div id="lab-ped" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <div id="pedChips" class="chip-row" style="margin-bottom:0;"></div>
+        <span id="pedProgressBadge" class="mw-badge core">已通關 0 / 5 關</span>
+      </div>
+      <div id="pedStage"></div>
+    </div>
+
+    <!-- LAB 3: 30題 O/X 閃卡 -->
+    <div id="lab-ox" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div id="oxChips" class="chip-row" style="margin-bottom:0;"></div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn-pill" onclick="shuffleOX()">🔀 洗牌</button>
+          <button class="btn-pill" onclick="resetOX()">重置</button>
+        </div>
+      </div>
+      <div class="fc-wrap">
+        <div class="fc-stats">
+          <div class="stat-box"><div class="k">目前進度</div><div id="oxProg" class="v">1 / 30</div></div>
+          <div class="stat-box"><div class="k">累計正確率</div><div id="oxAcc" class="v">--%</div></div>
+          <div class="stat-box"><div class="k">🔥 連對 / 最高</div><div id="oxStreak" class="v" style="color:var(--amber);">0 / 0</div></div>
+        </div>
+        <div id="oxCardRoot"></div>
+      </div>
+    </div>
+
+    <!-- LAB 4: 5組驗算機 & 黃金數字 -->
+    <div id="lab-calc" class="hidden">
+      <div class="card">
+        <div style="font-size:15px;font-weight:900;margin-bottom:10px;">🧮 學測生物五大計算題・互動迷你驗算機</div>
+        <div id="calcTabs" class="chip-row"></div>
+        <div id="calcBody"></div>
+      </div>
+      <div id="goldGrid" class="mw-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: ⚖️ 易混淆比較大全 (18組) -->
+  <section id="sec-cmp" class="hidden">
+    <div class="hero-bar" style="background:linear-gradient(135deg,#312e81,#6d28d9);">
+      <div>
+        <h1>⚖️ 18 組學測生物易混淆比較大全（首欄凍結）</h1>
+        <p>手機左右滑動時第一欄自動固定，並可點擊右上角星號收進個人弱點收藏夾！</p>
+      </div>
+    </div>
+    <div id="cmpChips" class="chip-row"></div>
+    <div id="cmpList"></div>
+  </section>
+
+  <!-- TAB 5: ✍️ 實戰題庫中心 -->
+  <section id="sec-quiz" class="hidden">
+    <div class="hero-bar" style="background:linear-gradient(135deg,#064e3b,#047857);">
+      <div>
+        <h1>✍️ 學測生物實戰題庫中心（36單選 ＋ 9素養/多選 ＋ 15分鐘模考）</h1>
+        <p>作答即時更新六大單元弱點診斷條，精準鎖定考前衝刺重點！</p>
+      </div>
+      <button class="btn-pill" onclick="resetQuiz()">🔄 重置答題紀錄</button>
+    </div>
+
+    <div class="card">
+      <div style="font-size:13.5px;font-weight:900;margin-bottom:8px;">📊 六大單元即時弱點診斷條</div>
+      <div id="diagGrid" class="stat-grid four"></div>
+    </div>
+
+    <div class="chip-row">
+      <button class="chip active" data-qsub="single" onclick="switchQuizSub('single')">🎯 單元刷題庫 (36題)</button>
+      <button class="chip" data-qsub="lit" onclick="switchQuizSub('lit')">📑 素養題組 ＆ 五選多 (9題)</button>
+      <button class="chip" data-qsub="mock" onclick="switchQuizSub('mock')">⏱️ 15分鐘限時模擬考 (15題)</button>
+    </div>
+
+    <div id="qsub-single">
+      <div id="quizChips" class="chip-row"></div>
+      <div id="quizList"></div>
+    </div>
+    <div id="qsub-lit" class="hidden">
+      <div id="litList"></div>
+    </div>
+    <div id="qsub-mock" class="hidden">
+      <div id="mockStage"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: ⭐ 個人弱點收藏夾 -->
+  <section id="sec-fav" class="hidden">
+    <div class="hero-bar" style="background:linear-gradient(135deg,#92400e,#d97706);">
+      <div>
+        <h1>⭐ 個人弱點收藏夾（考前三天衝刺清單）</h1>
+        <p>集中所有已收藏的知識小視窗、比較表與實戰題目，直接一頁總複習！</p>
+      </div>
+      <button class="btn-pill" onclick="clearAllFavs()">🗑️ 清空全部收藏</button>
+    </div>
+    <div id="favChips" class="chip-row"></div>
+    <div id="favList"></div>
+  </section>
+</main>
+
+<!-- ZOOM MODAL -->
+<div id="zoomModal" class="modal-bg hidden" onclick="if(event.target===this)closeZoom()">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong id="zoomTitle" style="font-size:15px;">放大檢視</strong>
+      <button class="btn-pill" onclick="closeZoom()">✕ 關閉</button>
+    </div>
+    <div id="zoomContent"></div>
+  </div>
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="bnav-btn active" data-tab="know" onclick="switchTab('know')"><span class="ico">📚</span><span>知識</span></button>
+  <button class="bnav-btn" data-tab="sim" onclick="switchTab('sim')"><span class="ico">📊</span><span>圖表</span></button>
+  <button class="bnav-btn" data-tab="lab" onclick="switchTab('lab')"><span class="ico">🔥</span><span>特訓</span></button>
+  <button class="bnav-btn" data-tab="cmp" onclick="switchTab('cmp')"><span class="ico">⚖️</span><span>比較</span></button>
+  <button class="bnav-btn" data-tab="quiz" onclick="switchTab('quiz')"><span class="ico">✍️</span><span>題庫</span></button>
+  <button class="bnav-btn" data-tab="fav" onclick="switchTab('fav')"><span class="ico">⭐</span><span>收藏(<b id="mobFavBadge">0</b>)</span></button>
+</nav>
+
+<script>
+// ============================================================================
+// 0. GLOBAL STATE, LOCALSTORAGE (gsat_bio_pro_v1) & ANTI-COPY GUARD
+// ============================================================================
+const LS_KEY = 'gsat_bio_pro_v1';
+const DEFAULT_EXAM_DATE = '2027-01-22';
+
+let app = {
+  tab: 'know', labSub: 'div', quizSub: 'single',
+  theme: 'light', mode: 'deep', fontSize: 'md', search: '',
+  knowUnit: 'all', simIdx: 0, cmpUnit: 'all', quizFilter: 'all',
+  pedLevel: 0, oxFilter: 'all', calcTab: 0, favFilter: 'all',
+  examDate: DEFAULT_EXAM_DATE, pomoDone: 0,
+  mastered: {}, simplified: {}, favs: { win: {}, cmp: {}, quiz: {} },
+  quizAns: {}, litAns: {}, multiPick: {}, multiDone: {},
+  pedCleared: {}, oxHistory: {}, oxWrong: {}, oxStreak: 0, oxBestStreak: 0
+};
+
+function loadApp() {
+  try {
+    const s = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
+    ['theme','mode','fontSize','examDate','pomoDone','mastered','simplified','favs','quizAns','litAns','multiPick','multiDone','pedCleared','oxHistory','oxWrong','oxStreak','oxBestStreak'].forEach(k => {
+      if (s[k] !== undefined) app[k] = s[k];
+    });
+    if (!app.examDate) app.examDate = DEFAULT_EXAM_DATE;
+    if (!app.favs || !app.favs.win) app.favs = { win: {}, cmp: {}, quiz: {} };
+  } catch (e) {}
+}
+function saveApp() {
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify({
+      theme: app.theme, mode: app.mode, fontSize: app.fontSize, examDate: app.examDate, pomoDone: app.pomoDone,
+      mastered: app.mastered, simplified: app.simplified, favs: app.favs,
+      quizAns: app.quizAns, litAns: app.litAns, multiPick: app.multiPick, multiDone: app.multiDone,
+      pedCleared: app.pedCleared, oxHistory: app.oxHistory, oxWrong: app.oxWrong,
+      oxStreak: app.oxStreak, oxBestStreak: app.oxBestStreak
+    }));
+  } catch (e) {}
+}
+
+// 全站防反白、防複製、防右鍵（僅對 input/textarea/select 放行）
+['selectstart', 'copy', 'cut', 'contextmenu', 'dragstart'].forEach(evt => {
+  document.addEventListener(evt, e => {
+    if (!e.target.closest('input, textarea, select')) e.preventDefault();
+  });
+});
+
+function toggleDrawer(show) {
+  document.getElementById('drawerBg').classList.toggle('hidden', !show);
+  document.getElementById('mobileDrawer').classList.toggle('hidden', !show);
+}
+function applyTheme() {
+  const isDark = app.theme === 'dark';
+  document.documentElement.classList.toggle('dark', isDark);
+  document.getElementById('themeBtn').textContent = isDark ? '☀️ 淺色教科書' : '🌙 深色實驗室';
+}
+function toggleTheme() { app.theme = app.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveApp(); }
+function setMode(m) {
+  app.mode = m;
+  document.getElementById('modeQuick').classList.toggle('active', m === 'quick');
+  document.getElementById('modeDeep').classList.toggle('active', m === 'deep');
+  saveApp(); renderKnow();
+}
+function setFontSize(sz) {
+  app.fontSize = sz;
+  document.documentElement.classList.remove('font-sm', 'font-md', 'font-lg');
+  document.documentElement.classList.add('font-' + sz);
+  ['sm','md','lg'].forEach(k => document.getElementById('fs-' + k)?.classList.toggle('active', k === sz));
+  saveApp();
+}
+function switchTab(t) {
+  app.tab = t;
+  ['know','sim','lab','cmp','quiz','fav'].forEach(id => document.getElementById('sec-' + id).classList.toggle('hidden', id !== t));
+  document.querySelectorAll('.nav-tab,.bnav-btn').forEach(el => el.classList.toggle('active', el.dataset.tab === t));
+  if (t === 'fav') renderFavs();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function switchLab(sub) {
+  app.labSub = sub;
+  ['div','ped','ox','calc'].forEach(s => document.getElementById('lab-' + s).classList.toggle('hidden', s !== sub));
+  document.querySelectorAll('#sec-lab .chip[data-sub]').forEach(el => el.classList.toggle('active', el.dataset.sub === sub));
+}
+function switchQuizSub(sub) {
+  app.quizSub = sub;
+  ['single','lit','mock'].forEach(s => document.getElementById('qsub-' + s).classList.toggle('hidden', s !== sub));
+  document.querySelectorAll('#sec-quiz .chip[data-qsub]').forEach(el => el.classList.toggle('active', el.dataset.qsub === sub));
+}
+function onGlobalSearch(val) {
+  app.search = val.trim().toLowerCase();
+  document.getElementById('searchClr').classList.toggle('hidden', !app.search);
+  renderKnow(); renderCmp(); renderQuiz();
+}
+function clearSearch() { document.getElementById('globalSearch').value = ''; onGlobalSearch(''); }
+
+// ============================================================================
+// 1/22 EXAM COUNTDOWN & POMODORO TIMER
+// ============================================================================
+function toggleFocusPanel() { document.getElementById('focusPanel').classList.toggle('hidden'); }
+function setExamDate(d) { if (!d) return; app.examDate = d; saveApp(); updateCountdown(); }
+function getExamDaysLeft() {
+  const target = new Date(app.examDate + 'T00:00:00');
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.max(0, Math.ceil((target - today) / 86400000));
+}
+function updateCountdown() {
+  const days = getExamDaysLeft();
+  const inp = document.getElementById('examDateInput');
+  if (inp) inp.value = app.examDate;
+  const big = document.getElementById('examDaysBig');
+  if (big) big.textContent = `剩餘 ${days} 天`;
+  updatePomoUI();
+}
+let pomoTotal = 25 * 60, pomoLeft = 25 * 60, pomoRunning = false, pomoInterval = null, pomoPreset = 25;
+function setPomoPreset(min) {
+  if (pomoRunning) togglePomoTimer();
+  pomoPreset = min; pomoTotal = min * 60; pomoLeft = pomoTotal;
+  [25, 5, 15].forEach(m => document.getElementById('pm-' + m)?.classList.toggle('active', m === min));
+  updatePomoUI();
+}
+function playChime() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = 'sine'; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.16);
+      gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + i * 0.16 + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.45);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + i * 0.16); osc.stop(ctx.currentTime + i * 0.16 + 0.46);
+    });
+  } catch (e) {}
+}
+function togglePomoTimer() {
+  if (pomoRunning) { clearInterval(pomoInterval); pomoInterval = null; pomoRunning = false; }
+  else {
+    if (pomoLeft <= 0) pomoLeft = pomoTotal;
+    pomoRunning = true;
+    pomoInterval = setInterval(() => {
+      pomoLeft--;
+      if (pomoLeft <= 0) {
+        clearInterval(pomoInterval); pomoInterval = null; pomoRunning = false;
+        if (pomoPreset === 25) { app.pomoDone++; saveApp(); }
+        playChime();
+      }
+      updatePomoUI();
+    }, 1000);
+  }
+  updatePomoUI();
+}
+function resetPomoTimer() { if (pomoRunning) togglePomoTimer(); pomoLeft = pomoTotal; updatePomoUI(); }
+function updatePomoUI() {
+  const mm = String(Math.floor(pomoLeft / 60)).padStart(2, '0');
+  const ss = String(pomoLeft % 60).padStart(2, '0');
+  const days = getExamDaysLeft();
+  const md = app.examDate.slice(5).replace(/^0/, '').replace('-0', '/').replace('-', '/');
+  document.getElementById('pomoPill')?.classList.toggle('running', pomoRunning);
+  const pillTxt = document.getElementById('pomoPillTxt');
+  if (pillTxt) pillTxt.textContent = `📅 ${md} 學測倒數 ${days} 天 ｜ 🍅 ${mm}:${ss}`;
+  const big = document.getElementById('pomoTimeBig');
+  if (big) big.textContent = `${mm}:${ss}`;
+  const btn = document.getElementById('pomoStartBtn');
+  if (btn) btn.textContent = pomoRunning ? '⏸ 暫停' : '▶ 開始';
+  const cnt = document.getElementById('pomoCountLbl');
+  if (cnt) cnt.textContent = `今日完成：${app.pomoDone} 顆 🍅`;
+  const fill = document.getElementById('pomoProgFill');
+  if (fill) fill.style.width = `${Math.round((pomoLeft / pomoTotal) * 100)}%`;
+}
+
+// ============================================================================
+// MINI-WINDOW & FAVORITES SYSTEM
+// ============================================================================
+const MW_META = {
+  core: { label: '📌 核心必背', itemCls: '' },
+  form: { label: '📐 關鍵數據/公式', itemCls: 'form-item' },
+  trap: { label: '⚠️ 學測陷阱', itemCls: 'trap-item' },
+  mech: { label: '⚙️ 機制解析', itemCls: '' },
+  exp:  { label: '🔬 實驗與實例', itemCls: 'exp-item' }
+};
+const WIN_REGISTRY = {};
+
+function renderMiniWin(winId, type, customTitle, items, allowZoom = true, allowFav = true) {
+  const meta = MW_META[type] || MW_META.core;
+  const title = customTitle || meta.label;
+  if (allowFav) WIN_REGISTRY[winId] = { type, title, items };
+  const isSimp = !!app.simplified[winId];
+  const isFav = !!(app.favs && app.favs.win && app.favs.win[winId]);
+  return `
+    <div id="mw-${winId}" class="mini-win ${isSimp ? 'simplified' : ''}">
+      <div class="mw-bar">
+        <div class="mw-bar-left">
+          <button type="button" class="mw-dots" onclick="toggleMW('${winId}')" title="點擊切換簡化標題模式">
+            <span class="d1"></span><span class="d2"></span><span class="d3"></span>
+          </button>
+          <span class="mw-badge ${type}">${title}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px;">
+          ${allowFav ? `<button type="button" class="fav-btn ${isFav?'active':''}" onclick="toggleFav('win','${winId}')">${isFav?'⭐':'☆'}</button>` : ''}
+          ${allowZoom ? `<button type="button" class="mw-zoom-btn" onclick="openZoom('${winId}','${title.replace(/'/g,"")}')">🔍 放大檢視</button>` : ''}
+        </div>
+      </div>
+      <div class="mw-body">
+        ${items.map((it, idx) => `
+          <div class="mw-item ${meta.itemCls}" onclick="revealMWItem(this,'${winId}')">
+            <span class="mw-idx">${idx + 1}</span>
+            <div class="mw-text"><strong>${it[0]}</strong><span class="mw-colon">：</span><span class="mw-desc">${it[1]}</span></div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+}
+function toggleMW(winId) {
+  app.simplified[winId] = !app.simplified[winId];
+  const el = document.getElementById('mw-' + winId);
+  if (el) {
+    el.classList.toggle('simplified', !!app.simplified[winId]);
+    el.querySelectorAll('.mw-item.revealed').forEach(x => x.classList.remove('revealed'));
+  }
+  saveApp();
+}
+function revealMWItem(itemEl, winId) {
+  const win = document.getElementById('mw-' + winId);
+  if (!win || !win.classList.contains('simplified')) return;
+  itemEl.classList.toggle('revealed');
+}
+function toggleAllSimplify() {
+  const wins = document.querySelectorAll('.mini-win');
+  const anyOpen = Array.from(wins).some(w => !w.classList.contains('simplified'));
+  wins.forEach(w => {
+    const id = w.id.replace('mw-', '');
+    app.simplified[id] = anyOpen;
+    w.classList.toggle('simplified', anyOpen);
+    w.querySelectorAll('.mw-item.revealed').forEach(x => x.classList.remove('revealed'));
+  });
+  const btn = document.getElementById('globalSimpBtn');
+  if (btn) btn.textContent = anyOpen ? '👁️ 一鍵全部展開' : '🙈 一鍵全部簡化';
+  saveApp();
+}
+function openZoom(winId, title) {
+  const w = WIN_REGISTRY[winId]; if (!w) return;
+  document.getElementById('zoomTitle').textContent = title;
+  document.getElementById('zoomContent').innerHTML = renderMiniWin('zm-' + winId, w.type, w.title, w.items, false, false);
+  document.getElementById('zoomModal').classList.remove('hidden');
+}
+function closeZoom() { document.getElementById('zoomModal').classList.add('hidden'); }
+function toggleFav(type, id) {
+  if (app.favs[type][id]) delete app.favs[type][id];
+  else app.favs[type][id] = true;
+  saveApp(); updateFavBadge(); renderKnow(); renderGoldGrid(); renderCmp(); renderQuiz();
+  if (app.tab === 'fav') renderFavs();
+}
+function updateFavBadge() {
+  const total = Object.keys(app.favs.win).length + Object.keys(app.favs.cmp).length + Object.keys(app.favs.quiz).length;
+  document.getElementById('deskFavBadge').textContent = total;
+  document.getElementById('mobFavBadge').textContent = total;
+}
+function clearAllFavs() {
+  app.favs = { win: {}, cmp: {}, quiz: {} };
+  saveApp(); updateFavBadge(); renderKnow(); renderGoldGrid(); renderCmp(); renderQuiz(); renderFavs();
+}
+
+// ============================================================================
+// MODULE 1: 📚 6 UNITS × 3 LECTURES = 18 LECTURES (必修生物全範圍)
+// ============================================================================
+const UNITS = [
+  { id:'u1', name:'🔬 細胞構造運輸' }, { id:'u2', name:'⚡ 能量與代謝' },
+  { id:'u3', name:'🧬 分裂染色體' }, { id:'u4', name:'🩸 遺傳與譜系' },
+  { id:'u5', name:'🧪 分生與生技' }, { id:'u6', name:'🌿 演化多樣性' }
+];
+
+const LECTURES = [
+  { id:'1-1', u:'u1', t:'1-1 細胞學說、顯微鏡操作與原核／真核比較', w:[
+    { k:'core', it:[['現代細胞學說','生物皆由細胞組成；細胞是構造與功能基本單位；細胞皆由已存在細胞分裂而來。'],['原核 vs 真核','原核無核膜與膜狀胞器，僅有「核糖體」；DNA 呈環狀裸露於擬核。']] },
+    { k:'form', it:[['顯微鏡倍率','總倍率 = 目鏡 × 物鏡；倍率增 n 倍，視野直徑變 1/n、面積變 1/n²、亮度變暗。'],['成像方向','複式顯微鏡呈上下左右顛倒虛像（偏左上則向左上移）。']] },
+    { k:'trap', it:[['虎克觀察對象','虎克觀察軟木栓看到的是「死細胞的細胞壁」，非活細胞！'],['高倍鏡操作','換高倍鏡後「只能轉細調節輪」，不可轉粗調節輪以免壓破玻片。']] },
+    { k:'exp',  it:[['測微器換算','目鏡測微器每格實際長度須先以載物台測微器（每格 10 μm）校正。']] }
+  ]},
+  { id:'1-2', u:'u1', t:'1-2 真核細胞胞器分工與內膜系統', w:[
+    { k:'core', it:[['雙層膜胞器','細胞核、粒線體、葉綠體（皆含自身 DNA 與核糖體，支持內共生理論）。'],['單層膜內膜系統','內質網(合成脂質/修飾蛋白)、高基氏體(修飾包裝分泌)、溶體(水解酵素)、液泡。']] },
+    { k:'trap', it:[['無膜胞器','核糖體（蛋白質合成工廠）與中心粒（動物細胞分裂紡錘絲組織中心）。'],['高等植物無中心粒','高等植物無中心粒與溶體（由大液泡取代部分分解功能），但仍可形成紡錘絲。']] },
+    { k:'mech', it:[['分泌蛋白路徑','核糖體 ➔ 粗糙內質網 ➔ 運輸囊泡 ➔ 高基氏體 ➔ 分泌囊泡 ➔ 胞吐至細胞外。']] }
+  ]},
+  { id:'1-3', u:'u1', t:'1-3 細胞膜構造、跨膜運輸與滲透壓實驗', w:[
+    { k:'core', it:[['流體鑲嵌模型','雙層磷脂（親水頭朝外、疏水尾朝內）鑲嵌蛋白質與膽固醇（調節流動性）。'],['跨膜運輸分類','被動運輸（簡單擴散、促進擴散、滲透）不耗能；主動運輸逆濃度梯度、耗 ATP。']] },
+    { k:'trap', it:[['水分子進出','主要經由細胞膜上的「水通道蛋白」進行促進擴散，亦可少量簡單擴散。'],['動植物滲透差異','低張溶液中紅血球會漲破(溶血)；植物細胞因有細胞壁僅膨脹產生「膨壓」不破。']] },
+    { k:'exp',  it:[['質離現象','植物細胞置於高張濃食鹽水中，水分流出導致細胞膜與細胞壁分離（質離）。']] }
+  ]},
+  { id:'2-1', u:'u2', t:'2-1 酵素催化特性、影響因子與 ATP 能量耦合', w:[
+    { k:'core', it:[['酵素本質與特性','主要為蛋白質，具專一性、可重複使用、降低反應「活化能」，不改變平衡點。'],['ATP 能量貨幣','腺苷三磷酸含兩個高能磷酸鍵，水解為 ADP + Pi 釋放能量供細胞利用。']] },
+    { k:'trap', it:[['低溫 vs 高溫','低溫僅使酵素暫時失去活性（回溫可恢復）；高溫破壞空間結構造成「不可逆變性」。'],['最適 pH 值','胃蛋白酶約 pH 2、唾液澱粉酶約 pH 7、胰蛋白酶約 pH 8。']] },
+    { k:'mech', it:[['能量耦合','放能反應（呼吸作用）推動 ADP+Pi ➔ ATP；吸能反應（主動運輸、合成）消耗 ATP。']] }
+  ]},
+  { id:'2-2', u:'u2', t:'2-2 光合作用：光反應與固碳反應（卡爾文循環）', w:[
+    { k:'core', it:[['光反應（類囊體膜）','葉綠素吸光、水解水分子釋放 O₂，產生 ATP 與 NADPH 供給固碳反應。'],['固碳反應（葉綠體基質）','消耗 ATP 與 NADPH，將 CO₂ 固定還原合成葡萄糖（不需直接照光但受光反應產物限制）。']] },
+    { k:'form', it:[['總反應式','6CO₂ + 12H₂O ➔ C₆H₁₂O₆ + 6O₂ + 6H₂O（釋放的 O₂ 全部來自「水分子 H₂O」）。']] },
+    { k:'trap', it:[['暗反應迷思','固碳反應（舊稱暗反應）在白天有光時最旺盛，夜晚因缺乏 ATP/NADPH 會停止！']] }
+  ]},
+  { id:'2-3', u:'u2', t:'2-3 細胞呼吸作用（有氧呼吸與發酵作用）', w:[
+    { k:'core', it:[['糖解作用（細胞質）','葡萄糖分解為 2 丙酮酸 + 2 ATP + 2 NADH，有氧無氧皆會進行。'],['有氧呼吸（粒線體）','丙酮酸進入粒線體完全氧化為 CO₂ 與 H₂O，共產生約 30~32 ATP（效率最高）。']] },
+    { k:'trap', it:[['發酵作用場所與產物','全程在「細胞質」進行，不進入粒線體，僅淨得 2 ATP！'],['酒精 vs 乳酸發酵','酵母菌/植物缺氧產「酒精 + CO₂」；人體骨骼肌缺氧產「乳酸（無 CO₂）」。']] },
+    { k:'mech', it:[['發酵的真正目的','將糖解產生的 NADH 氧化回 NAD⁺，讓糖解作用得以持續進行產生少量 ATP。']] }
+  ]},
+  { id:'3-1', u:'u3', t:'3-1 染色體組成、同源染色體與細胞週期', w:[
+    { k:'core', it:[['染色體組成','由 DNA 與組蛋白(蛋白質)纏繞而成；間期呈細絲狀「染色質」，分裂期濃縮為「染色體」。'],['細胞週期四階段','間期（G1 生長 ➔ S 期 DNA 複製 ➔ G2 準備）占 90% 以上，分裂期(M期)最短。']] },
+    { k:'trap', it:[['複製後染色體條數','DNA 複製後，姐妹染色分體仍由同一個「中節」相連，染色體條數「不變」（仍為 2n）！'],['同源染色體','大小形狀相同、一條來自父方一條來自母方，控制相同性狀但對偶基因未必相同。']] }
+  ]},
+  { id:'3-2', u:'u3', t:'3-2 有絲分裂過程與洋蔥根尖觀察實驗', w:[
+    { k:'core', it:[['有絲分裂四期','前期(核膜消失) ➔ 中期(排列赤道板，觀察染色體最佳時期) ➔ 後期(中節分裂、姐妹染色分體分離) ➔ 末期。'],['結果與意義','產生 2 個與母細胞完全相同的 2n 子細胞，用於生長、修補與無性生殖。']] },
+    { k:'exp',  it:[['洋蔥根尖實驗','取生長點(分生組織)，以鹽酸軟化細胞壁、醋酸洋紅染色；視野中以「間期」細胞最多。'],['動植物細胞質分裂','動物細胞膜向內凹陷形成分裂溝；植物由高基氏體囊泡在中央形成「細胞板」。']] }
+  ]},
+  { id:'3-3', u:'u3', t:'3-3 減數分裂（I & II）與配子遺傳變異來源', w:[
+    { k:'core', it:[['減數分裂 I（減半關鍵）','前期同源染色體「聯會」形成四分體並可互換；後期「同源染色體分離」，套數由 2n 減為 n！'],['減數分裂 II','不再複製 DNA，後期「姐妹染色分體分離」，最終產生 4 個 n 單倍體配子。']] },
+    { k:'trap', it:[['變異三大來源','①減I前期同源染色體「互換」②減I後期非同源染色體「自由配合」③受精作用隨機結合。'],['DNA 含量變化','2a (G1) ➔ 4a (S期後) ➔ 2a (減I末) ➔ 1a (減II末)。']] }
+  ]},
+  { id:'4-1', u:'u4', t:'4-1 孟德爾分離律、自由配合律與試交', w:[
+    { k:'core', it:[['分離律','成對的對偶基因在形成配子時彼此分離，分別進入不同配子（對應減I後期同源染色體分離）。'],['自由配合律','兩對位於「不同對同源染色體」上的基因各自獨立分配，F₂ 表現型比為 9:3:3:1。']] },
+    { k:'form', it:[['試交 (Test Cross)','將待測顯性個體與「隱性純合子 (aa)」雜交，直接由子代表現型推知待測親代基因型。']] },
+    { k:'trap', it:[['連鎖不適用自由配合','若兩對基因位於「同一對染色體」上（連鎖），則不符合 9:3:3:1 自由配合律。']] }
+  ]},
+  { id:'4-2', u:'u4', t:'4-2 孟德爾遺傳延伸：中間型、等顯性與多基因', w:[
+    { k:'core', it:[['中間型遺傳(不完全顯性)','如紫茉莉紅(RR)×白(rr)➔粉紅(Rr)，F₂ 表現型與基因型皆為 1:2:1。'],['等顯性與複對偶基因','人類 ABO 血型有 Iᴬ、Iᴮ、i 三種對偶基因；Iᴬ 與 Iᴮ 為等顯性（AB型）。']] },
+    { k:'trap', it:[['複對偶基因陷阱','族群雖有 3 種以上對偶基因，但「單一二倍體個體」最多只能攜帶其中 2 個！'],['多基因遺傳','身高、膚色由多對基因累加決定，族群表現型呈連續的「常態分布（鐘形曲線）」。']] }
+  ]},
+  { id:'4-3', u:'u4', t:'4-3 染色體遺傳學說、性聯遺傳與譜系圖判讀', w:[
+    { k:'core', it:[['性聯遺傳（X連鎖隱性）','紅綠色盲、血友病；男性僅一條 X 染色體，患病機率遠高於女性。'],['譜系必殺口訣','「無中生有」必隱性；「有中生無」必顯性。']] },
+    { k:'trap', it:[['X 連鎖隱性判別','「母病子必病、女病父必病」；若出現「患病母親生出正常兒子」即可立刻排除 X 隱！'],['常染隱性判別','若「正常父母生出患病女兒」，必為「常染色體隱性」（排除 X 隱）。']] }
+  ]},
+  { id:'5-1', u:'u5', t:'5-1 遺傳物質探索史、DNA 雙股螺旋與半保留複製', w:[
+    { k:'core', it:[['關鍵實驗','格里夫茲(性狀轉變) ➔ 艾佛瑞(DNA是轉變物質) ➔ 赫雪與蔡斯(噬菌體³²P標記DNA、³⁵S標記蛋白)。'],['DNA 構造','雙股反平行螺旋，鹼基配對 A=T (2氫鍵)、C≡G (3氫鍵)，查加夫法則 A=T、G=C。']] },
+    { k:'mech', it:[['半保留複製','梅瑟森與史達爾以 ¹⁵N/¹⁴N 證實：子代每條 DNA 皆含一條舊股與一條新合成股。']] },
+    { k:'trap', it:[['噬菌體標記陷阱','³²P 標記 DNA 會進入細菌內；³⁵S 標記蛋白質外殼留在細菌外！']] }
+  ]},
+  { id:'5-2', u:'u5', t:'5-2 中心法則：轉錄、轉譯與遺傳密碼子特性', w:[
+    { k:'core', it:[['中心法則流程','DNA 複製 ➔ 轉錄(合成 mRNA，A配U、T配A、C配G) ➔ 轉譯(核糖體以 tRNA 反密碼子配對合成多肽鏈)。'],['遺傳密碼子','每 3 個 mRNA 鹼基組成 1 個密碼子，共 64 種（AUG 起始甲硫胺酸；UAA/UAG/UGA 終止）。']] },
+    { k:'trap', it:[['密碼子簡併性','多種密碼子可對應同一種胺基酸（減少點突變危害），但「一個密碼子只對應一種胺基酸」！'],['原核 vs 真核場所','原核無核膜可「邊轉錄邊轉譯」；真核須在細胞核轉錄修飾後，再到細胞質轉譯。']] }
+  ]},
+  { id:'5-3', u:'u5', t:'5-3 基因突變、重組 DNA、PCR 與 CRISPR 技術', w:[
+    { k:'core', it:[['點突變 vs 移碼突變','鹼基置換(點突變)僅影響單一胺基酸(或同義無影響)；插入或缺失(非3倍數)導致「移碼突變」，後續胺基酸全錯！'],['重組 DNA 兩大酵素','同種「限制酶」切出互補黏性端 ➔「DNA 連接酶」接合載體(質體)與目標基因。']] },
+    { k:'exp',  it:[['PCR 聚合酶連鎖反應','高溫變性(95°C) ➔ 引子黏合(55°C) ➔ 耐熱 Taq 聚合酶延伸(72°C)，每循環 DNA 數量加倍(2ⁿ)。'],['CRISPR 基因編輯','利用引導 RNA (gRNA) 精準定位目標 DNA，由 Cas9 酵素進行切割與編輯。']] }
+  ]},
+  { id:'6-1', u:'u6', t:'6-1 拉馬克 vs 達爾文天擇說、演化證據與種化', w:[
+    { k:'core', it:[['達爾文天擇說四部曲','過度繁殖 ➔ 個體變異（先存在！）➔ 生存競爭 ➔ 適者生存（演化基本單位是「族群」）。'],['同源構造 vs 同功構造','同源(人手/鯨鰭/鳥翼)具共同祖先、趨異演化；同功(鳥翼/昆蟲翅)無近緣共祖、趨同演化。']] },
+    { k:'trap', it:[['抗藥性陷阱','細菌是「原本就隨機突變出抗藥個體」，抗生素只是「篩選」而非「誘導」產生突變！'],['物種定義','自然狀態下能交配並產生「具生殖能力後代」；地理隔離長期累積差異形成「生殖隔離」即新種。']] }
+  ]},
+  { id:'6-2', u:'u6', t:'6-2 親緣關係樹（演化樹）判讀與三域分類系統', w:[
+    { k:'core', it:[['演化樹判讀','兩物種的「最近共同祖先節點」越靠近現今（分支點越晚），親緣關係越近！'],['三域系統 (Woese)','細菌域(肽聚糖細胞壁)、古菌域(極端環境、無肽聚糖，親緣反而較近真核！)、真核域。']] },
+    { k:'trap', it:[['演化樹旋轉陷阱','沿著任意分支節點「旋轉 180°」，物種間的親緣關係「完全不變」，切勿只看左右排列遠近！'],['五界 vs 三域','原核生物被拆分為「細菌域」與「古菌域」；真核域包含原生、真菌、植物、動物四界。']] }
+  ]},
+  { id:'6-3', u:'u6', t:'6-3 病毒構造、生物多樣性與臺灣生態保育', w:[
+    { k:'core', it:[['病毒特性','非細胞生物，僅由「蛋白質外殼＋核酸(DNA或RNA擇一)」構成，絕對寄生，無核糖體無法獨立代謝。'],['生物多樣性三層次','遺傳(基因)多樣性 ➔ 物種多樣性 ➔ 生態系多樣性。']] },
+    { k:'trap', it:[['抗生素對病毒無效','抗生素破壞細菌細胞壁或核糖體，對「病毒完全無效」！'],['臺灣特有種','櫻花鉤吻鮭（冰河孑遺魚類）、臺灣黑熊、臺灣藍鵲；外來入侵種（福壽螺、小花蔓澤蘭）威脅原生種。']] }
+  ]}
+];
+
+function jumpToLecture(lid) {
+  toggleDrawer(false);
+  if (app.tab !== 'know') switchTab('know');
+  app.knowUnit = 'all'; renderKnow();
+  setTimeout(() => { document.getElementById('lec-' + lid)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+}
+
+function renderKnow() {
+  const mCnt = Object.keys(app.mastered).filter(k => app.mastered[k]).length;
+  const pct = Math.round((mCnt / LECTURES.length) * 100);
+  document.getElementById('masterTxt').textContent = `${mCnt} / ${LECTURES.length} 講 (${pct}%)`;
+  document.getElementById('masterFill').style.width = pct + '%';
+  document.getElementById('deskMasterBadge').textContent = `精熟 ${mCnt}/18`;
+
+  const tocHtml = LECTURES.map(l =>
+    `<button class="toc-item" onclick="jumpToLecture('${l.id}')"><span>${l.t.slice(0, 14)}</span><span>${app.mastered[l.id]?'✅':'○'}</span></button>`
+  ).join('');
+  document.getElementById('deskToc').innerHTML = tocHtml;
+  document.getElementById('drawerToc').innerHTML = tocHtml;
+
+  document.getElementById('knowUnitChips').innerHTML =
+    `<button class="chip ${app.knowUnit==='all'?'active':''}" onclick="app.knowUnit='all';renderKnow();">全部 (18講)</button>` +
+    UNITS.map(u => `<button class="chip ${app.knowUnit===u.id?'active':''}" onclick="app.knowUnit='${u.id}';renderKnow();">${u.name}</button>`).join('');
+
+  const q = app.search;
+  const list = LECTURES.filter(l => {
+    if (app.knowUnit !== 'all' && l.u !== app.knowUnit) return false;
+    if (!q) return true;
+    return (l.t + l.w.map(x => x.it.flat().join('')).join('')).toLowerCase().includes(q);
+  });
+
+  document.getElementById('knowList').innerHTML = list.length ? list.map(l => {
+    const wins = app.mode === 'quick' ? l.w.filter(x => ['core','form','trap'].includes(x.k)) : l.w;
+    const isM = !!app.mastered[l.id];
+    return `
+      <div id="lec-${l.id}" class="card" style="scroll-margin-top:115px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h2 style="font-size:15.5px;font-weight:900;">${l.t}</h2>
+          <button class="btn-pill ${isM?'active':''}" onclick="app.mastered['${l.id}']=!app.mastered['${l.id}'];saveApp();renderKnow();">${isM?'✅ 已精熟':'⬜ 標記精熟'}</button>
+        </div>
+        <div class="mw-grid">${wins.map((w, wi) => renderMiniWin(`k-${l.id}-${wi}`, w.k, null, w.it)).join('')}</div>
+      </div>`;
+  }).join('') : `<div class="card" style="text-align:center;color:var(--text-2);">🔍 找不到符合「${app.search}」的生物知識。</div>`;
+}
+
+// ============================================================================
+// MODULE 2: 📊 12 PURE SVG INTERACTIVE SIMULATORS
+// ============================================================================
+const SIMS = [
+  '1. 顯微鏡倍率視野', '2. 細胞滲透壓', '3. 酵素活性曲線', '4. 光合與呼吸循環',
+  '5. 細胞週期DNA曲線', '6. 孟德爾龐氏棋盤', '7. 轉錄與轉譯突變', '8. 重組DNA轉殖',
+  '9. 天擇三型態', '10. 親緣演化樹旋轉', '11. 細胞與病毒對照', '12. 族群成長J/S曲線'
+];
+let sv = {
+  eye:10, obj:10, salt:0.9, cellType:'rbc', enz:1, temp:37, ph:7,
+  meta:0, cyc:0, cycStep:2, punMode:'mono', p1:'Aa', p2:'Aa',
+  mut:0, recStep:0, sel:0, treeRot:false, treeNode:2, feat:0, popK:80, popR:0.5
+};
+
+function renderSimChips() {
+  document.getElementById('simChips').innerHTML = SIMS.map((s, i) =>
+    `<button class="chip ${app.simIdx===i?'active':''}" onclick="app.simIdx=${i};renderSimChips();renderSimStage();">${s}</button>`
+  ).join('');
+}
+
+function renderSimStage() {
+  const i = app.simIdx, st = document.getElementById('simStage');
+  if (i === 0) {
+    // 1. 顯微鏡
+    const mag = sv.eye * sv.obj, diam = (4000 / mag).toFixed(0), bright = Math.max(22, Math.round(100 - mag / 7));
+    const cellR = Math.min(72, Math.max(12, mag / 6));
+    st.innerHTML = `<div class="card">
+      <div class="svg-stage"><div class="svg-stage-title"><span>1. 複式顯微鏡視野模擬（洋蔥表皮細胞）</span><span>總倍率 ${mag}x｜視野直徑 ${diam} μm</span></div>
+      <svg viewBox="0 0 460 220">
+        <circle cx="230" cy="110" r="95" fill="hsl(195,45%,${bright}%)" stroke="#38bdf8" stroke-width="3"/>
+        <clipPath id="micClip"><circle cx="230" cy="110" r="93"/></clipPath>
+        <g clip-path="url(#micClip)" stroke="#0f172a" stroke-width="1.5" fill="rgba(16,185,129,0.35)">
+          ${[-2,-1,0,1,2].map(r=>[-2,-1,0,1,2].map(c=>`<rect x="${230+c*cellR*1.4-cellR*0.7}" y="${110+r*cellR*0.9-cellR*0.45}" width="${cellR*1.4}" height="${cellR*0.9}" rx="4"/><circle cx="${230+c*cellR*1.4}" cy="${110+r*cellR*0.9}" r="${Math.max(2,cellR*0.14)}" fill="#064e3b"/>`).join('')).join('')}
+        </g>
+        <line x1="135" y1="110" x2="325" y2="110" stroke="#f43f5e" stroke-width="1" stroke-dasharray="4 3"/>
+      </svg></div>
+      <div class="ctrl-box" style="margin:10px 0;">
+        <div class="seg-group"><span style="font-size:12px;font-weight:800;margin-right:6px;">目鏡：</span>
+          ${[10,15].map(x=>`<button class="seg-btn ${sv.eye===x?'active':''}" onclick="sv.eye=${x};renderSimStage();">${x}x</button>`).join('')}
+          <span style="font-size:12px;font-weight:800;margin:0 6px 0 12px;">物鏡：</span>
+          ${[4,10,40].map(x=>`<button class="seg-btn ${sv.obj===x?'active':''}" onclick="sv.obj=${x};renderSimStage();">${x}x</button>`).join('')}
+        </div>
+      </div>
+      <div class="stat-grid four">
+        <div class="stat-box"><div class="k">總放大倍率</div><div class="v">${mag} 倍</div></div>
+        <div class="stat-box"><div class="k">視野實際直徑</div><div class="v">${diam} μm</div></div>
+        <div class="stat-box"><div class="k">視野內細胞數</div><div class="v">${mag<=100?'極多':mag<=200?'中等':'稀少(單顆大)'}</div></div>
+        <div class="stat-box"><div class="k">視野亮度</div><div class="v">${bright}%（高倍較暗）</div></div>
+      </div></div>`;
+  } else if (i === 1) {
+    // 2. 滲透壓
+    const c = sv.salt, isRbc = sv.cellType === 'rbc';
+    const state = c < 0.7 ? '低張溶液（水淨流入）' : c > 1.1 ? '高張溶液（水淨流出）' : '等張溶液（動態平衡）';
+    const res = isRbc
+      ? (c < 0.7 ? '💥 紅血球漲破（溶血）' : c > 1.1 ? '🥀 紅血球萎縮皺縮' : '✅ 維持雙凹圓盤狀')
+      : (c < 0.7 ? '💪 膨脹產生膨壓（細胞壁保護不破）' : c > 1.1 ? '⚠️ 質離現象（膜壁分離）' : '✅ 正常微膨脹平衡');
+    const r = c < 0.7 ? 62 : c > 1.1 ? 34 : 48;
+    st.innerHTML = `<div class="card">
+      <div class="svg-stage"><div class="svg-stage-title"><span>2. 細胞滲透壓動態模擬</span><span>食鹽水 ${c.toFixed(1)}%｜${state}</span></div>
+      <svg viewBox="0 0 460 210">
+        ${isRbc ? `
+          <circle cx="230" cy="105" r="${r}" fill="#e11d48" opacity="${c<0.7?0.55:0.88}" stroke="#fda4af" stroke-width="${c<0.7?3:2}" stroke-dasharray="${c<0.7?'8 5':'none'}"/>
+          <circle cx="230" cy="105" r="${r*0.42}" fill="#9f1239"/>
+        ` : `
+          <rect x="155" y="42" width="150" height="126" rx="16" fill="none" stroke="#10b981" stroke-width="6"/>
+          <rect x="${c>1.1?178:162}" y="${c>1.1?62:48}" width="${c>1.1?104:136}" height="${c>1.1?86:114}" rx="12" fill="#059669" opacity="0.45" stroke="#fde047" stroke-width="2.5"/>
+          <ellipse cx="230" cy="105" rx="${c>1.1?28:46}" ry="${c>1.1?22:36}" fill="#38bdf8" opacity="0.65"/>
+        `}
+        <text x="230" y="195" fill="#fde047" font-size="12.5" text-anchor="middle" font-weight="bold">${res}</text>
+      </svg></div>
+      <div class="ctrl-box" style="margin:10px 0;">
+        <div class="seg-group">
+          <button class="seg-btn ${isRbc?'active':''}" onclick="sv.cellType='rbc';renderSimStage();">🩸 動物紅血球</button>
+          <button class="seg-btn ${!isRbc?'active':''}" onclick="sv.cellType='plant';renderSimStage();">🌿 植物細胞（有細胞壁）</button>
+        </div>
+        <div class="ctrl-row"><label><span>外界食鹽水濃度：${c.toFixed(1)}%（生理食鹽水 = 0.9%）</span><span>${state}</span></label>
+        <input type="range" min="0" max="2.0" step="0.1" value="${c}" oninput="sv.salt=+this.value;renderSimStage();"></div>
+      </div></div>`;
+  } else if (i === 2) {
+    // 3. 酵素活性
+    const enzs = [{n:'胃蛋白酶',optPh:2},{n:'唾液澱粉酶',optPh:7},{n:'胰蛋白酶',optPh:8}];
+    const e = enzs[sv.enz];
+    const tAct = sv.temp > 58 ? 0 : Math.max(0, Math.round(100 * Math.exp(-Math.pow((sv.temp - 37) / 14, 2))));
+    const pAct = Math.max(0, Math.round(100 * Math.exp(-Math.pow((sv.ph - e.optPh) / 2.2, 2))));
+    const tot = Math.round((tAct * pAct) / 100);
+    const tx = 40 + (sv.temp / 80) * 380, ty = 185 - tAct * 1.4;
+    st.innerHTML = `<div class="card">
+      <div class="svg-stage"><div class="svg-stage-title"><span>3. 酵素活性與溫度/pH 曲線（${e.n}）</span><span>綜合活性 ${tot}%</span></div>
+      <svg viewBox="0 0 460 205">
+        <rect x="315" y="25" width="105" height="160" fill="#e11d48" opacity="0.18"/>
+        <text x="367" y="42" fill="#fb7185" font-size="10.5" text-anchor="middle" font-weight="bold">高溫不可逆變性區</text>
+        <path d="M 40,180 Q 160,170 215,45 Q 275,45 315,185 L 420,185" fill="none" stroke="#10b981" stroke-width="3"/>
+        <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="7" fill="#fbbf24" stroke="#fff" stroke-width="2"/>
+        <text x="215" y="198" fill="#94a3b8" font-size="10.5" text-anchor="middle">最適溫度 37°C</text>
+      </svg></div>
+      <div class="ctrl-box" style="margin:10px 0;">
+        <div class="seg-group">${enzs.map((x,idx)=>`<button class="seg-btn ${sv.enz===idx?'active':''}" onclick="sv.enz=${idx};sv.ph=${x.optPh};renderSimStage();">${x.n} (pH ${x.optPh})</button>`).join('')}</div>
+        <div class="ctrl-row"><label><span>溫度：${sv.temp}°C ${sv.temp>58?'(已不可逆變性！)':sv.temp<15?'(低溫暫時抑制)':''}</span><span>溫度活性 ${tAct}%</span></label>
+        <input type="range" min="0" max="80" value="${sv.temp}" oninput="sv.temp=+this.value;renderSimStage();"></div>
+        <div class="ctrl-row"><label><span>酸鹼值 pH：${sv.ph}（最適 pH ${e.optPh}）</span><span>pH 活性 ${pAct}%</span></label>
+        <input type="range" min="1" max="12" step="0.5" value="${sv.ph}" oninput="sv.ph=+this.value;renderSimStage();"></div>
+      </div></div>`;
+  } else if (i === 3) {
+    // 4. 光合與呼吸
+    const m = sv.meta;
+    const desc = [
+      '☀️ 日照充足：葉綠體進行光反應(釋O₂, 產ATP/NADPH)與固碳反應(吸CO₂, 產葡萄糖)，速率 > 呼吸作用，淨釋放 O₂！',
+      '🌙 陰暗無光：光反應停止 ➔ 固碳反應亦停止；僅粒線體持續進行有氧呼吸（吸O₂、釋CO₂、產30~32 ATP）。',
+      '💨 缺氧狀態：無法進入粒線體，僅在細胞質進行糖解＋發酵（產2 ATP；酵母產酒精+CO₂，肌肉產乳酸）。'
+    ][m];
+    st.innerHTML = `<div class="card">
+      <div class="svg-stage"><div class="svg-stage-title"><span>4. 葉綠體與粒線體能量循環圖</span><span>${['日照充足','陰暗無光','缺氧發酵'][m]}</span></div>
+      <svg viewBox="0 0 460 190">
+        <rect x="25" y="40" width="175" height="110" rx="18" fill="#059669" opacity="${m===0?0.85:0.2}" stroke="#34d399" stroke-width="2"/>
+        <text x="112" y="88" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">🌿 葉綠體</text>
+        <text x="112" y="110" fill="#d1fae5" font-size="11" text-anchor="middle">${m===0?'光反應+固碳 運作中':'無光暫停運作'}</text>
+        <rect x="260" y="40" width="175" height="110" rx="18" fill="#d97706" opacity="${m===2?0.2:0.85}" stroke="#fbbf24" stroke-width="2"/>
+        <text x="347" y="88" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">⚡ 粒線體</text>
+        <text x="347" y="110" fill="#fef3c7" font-size="11" text-anchor="middle">${m===2?'缺氧停擺(改細胞質發酵)':'有氧呼吸產 30-32 ATP'}</text>
+        ${m===0?`<text x="230" y="65" fill="#38bdf8" font-size="11" text-anchor="middle" font-weight="bold">O₂ + 葡萄糖 ➔</text><text x="230" y="135" fill="#fb7185" font-size="11" text-anchor="middle" font-weight="bold">⬅ CO₂ + H₂O</text>`:''}
+      </svg></div>
+      <div class="ctrl-box" style="margin-top:10px;"><div class="seg-group">
+        <button class="seg-btn ${m===0?'active':''}" onclick="sv.meta=0;renderSimStage();">☀️ 日照充足</button>
+        <button class="seg-btn ${m===1?'active':''}" onclick="sv.meta=1;renderSimStage();">🌙 陰暗無光</button>
+        <button class="seg-btn ${m===2?'active':''}" onclick="sv.meta=2;renderSimStage();">💨 缺氧狀態</button>
+      </div><div style="font-size:13px;font-weight:700;color:var(--primary);">${desc}</div></div></div>`;
+  } else if (i === 4) {
+    // 5. 細胞週期 DNA 曲線
+    const isMei = sv.cyc === 1;
+    const pts = isMei ? '40,120 110,120 165,45 255,45 280,120 340,120 365,175 425,175' : '40,120 120,120 190,45 310,45 340,120 425,120';
+    st.innerHTML = `<div class="card">
+      <div class="svg-stage"><div class="svg-stage-title"><span>5. 單一細胞內 DNA 相對含量變化曲線</span><span>${isMei?'減數分裂 (2a ➔ 4a ➔ 2a ➔ 1a)':'有絲分裂 (2a ➔ 4a ➔ 2a)'}</span></div>
+      <svg viewBox="0 0 460 205">
+        <polyline points="${pts}" fill="none" stroke="${isMei?'#38bdf8':'#10b981'}" stroke-width="3.5"/>
+        <text x="20" y="50" fill="#fde047" font-size="11">4a</text><text x="20" y="124" fill="#94a3b8" font-size="11">2a</text><text x="20" y="178" fill="#fb7185" font-size="11">1a</text>
+        <text x="145" y="196" fill="#cbd5e1" font-size="10.5">S期複製</text>
+        <text x="275" y="196" fill="#cbd5e1" font-size="10.5">${isMei?'減I末(2n➔n)':'末期(2n)'}</text>
+        ${isMei?`<text x="365" y="196" fill="#fb7185" font-size="10.5">減II末(n,1a)</text>`:''}
+      </svg></div>
+      <div class="ctrl-box" style="margin-top:10px;"><div class="seg-group">
+        <button class="seg-btn ${!isMei?'active':''}" onclick="sv.cyc=0;renderSimStage();">有絲分裂 (2a➔4a➔2a)</button>
+        <button class="seg-btn ${isMei?'active':''}" onclick="sv.cyc=1;renderSimStage();">減數分裂 (2a➔4a➔2a➔1a)</button>
+      </div></div></div>`;
+  } else if (i === 5) {
+    // 6. 孟德爾龐氏棋盤
+    const m = sv.punMode;
+    let tbl = '', note = '';
+    if (m === 'mono') {
+      tbl = `<table class="punnett"><tr><th>配子</th><th>A</th><th>a</th></tr><tr><th>A</th><td>AA (顯)</td><td>Aa (顯)</td></tr><tr><th>a</th><td>Aa (顯)</td><td>aa (隱)</td></tr></table>`;
+      note = '單性狀雜交 (Aa × Aa)：基因型比 1 AA : 2 Aa : 1 aa；表現型比 3 顯性 : 1 隱性。';
+    } else if (m === 'abo') {
+      tbl = `<table class="punnett"><tr><th>配子</th><th>Iᴬ</th><th>i</th></tr><tr><th>Iᴮ</th><td>IᴬIᴮ (AB型)</td><td>Iᴮi (B型)</td></tr><tr><th>i</th><td>Iᴬi (A型)</td><td>ii (O型)</td></tr></table>`;
+      note = 'ABO 血型 (Iᴬi × Iᴮi)：後代四種血型 A、B、AB、O 各占 1/4（25%），展現等顯性與複對偶基因！';
+    } else {
+      tbl = `<table class="punnett"><tr><th>配子</th><th>Xᴬ (父正常)</th><th>Y</th></tr><tr><th>Xᴬ (母帶因)</th><td>XᴬXᴬ (正常女)</td><td>XᴬY (正常男)</td></tr><tr><th>Xᵃ (母帶因)</th><td>XᴬXᵃ (帶因女)</td><td style="background:var(--rose-soft);color:var(--rose);">XᵃY (色盲男)</td></tr></table>`;
+      note = 'X 連鎖紅綠色盲 (XᴬXᵃ × XᴬY)：女兒全正常(1/2帶因)，兒子 1/2 患病！';
+    }
+    st.innerHTML = `<div class="card">
+      <div class="seg-group" style="margin-bottom:12px;">
+        <button class="seg-btn ${m==='mono'?'active':''}" onclick="sv.punMode='mono';renderSimStage();">單性狀 Aa×Aa</button>
+        <button class="seg-btn ${m==='abo'?'active':''}" onclick="sv.punMode='abo';renderSimStage();">ABO 血型 Iᴬi×Iᴮi</button>
+        <button class="seg-btn ${m==='xlink'?'active':''}" onclick="sv.punMode='xlink';renderSimStage();">X 連鎖紅綠色盲</button>
+      </div>
+      ${tbl}<div class="calc-steps">${note}</div></div>`;
+  } else if (i === 6) {
+    // 7. 中心法則與突變
+    const cases = [
+      { n:'正常序列', dna:'3\'-TAC-GGA-CTT-ATT-5\'', mrna:'5\'-AUG-CCU-GAA-UAA-3\'', aa:'Met - Pro - Glu - [終止]', note:'正常轉錄轉譯產生完整多肽鏈。' },
+      { n:'點突變 (置換)', dna:'3\'-TAC-GGA-CAT-ATT-5\'', mrna:'5\'-AUG-CCU-GUA-UAA-3\'', aa:'Met - Pro - Val - [終止]', note:'僅第 3 個密碼子由 Glu 變為 Val（類似鐮刀型紅血球貧血症），其餘胺基酸不受影響。' },
+      { n:'移碼突變 (缺失)', dna:'3\'-TAC-GAC-TTA-TT...-5\'', mrna:'5\'-AUG-CUG-AAU-AA...-3\'', aa:'Met - Leu - Asn - ...', note:'缺失 1 個鹼基導致後續密碼子閱讀框全部右移錯亂，危害遠大於點突變！' }
+    ];
+    const c = cases[sv.mut];
+    st.innerHTML = `<div class="card">
+      <div class="seg-group" style="margin-bottom:12px;">${cases.map((x,idx)=>`<button class="seg-btn ${sv.mut===idx?'active':''}" onclick="sv.mut=${idx};renderSimStage();">${x.n}</button>`).join('')}</div>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="k">DNA 模板股</div><div class="v" style="font-family:monospace;">${c.dna}</div></div>
+        <div class="stat-box"><div class="k">轉錄 mRNA</div><div class="v" style="font-family:monospace;color:var(--blue);">${c.mrna}</div></div>
+      </div>
+      <div class="stat-box" style="margin-top:8px;"><div class="k">轉譯胺基酸序列</div><div class="v" style="color:${sv.mut===0?'var(--primary)':'var(--rose)'};">${c.aa}</div></div>
+      <div class="calc-steps">${c.note}</div></div>`;
+  } else if (i === 7) {
+    // 8. 重組 DNA 4步驟
+    const steps = [
+      ['1. 同種限制酶切割','以「同一種限制酶」切割人類胰島素基因與細菌質體，產生互補黏性端。'],
+      ['2. DNA 連接酶接合','加入 DNA 連接酶修補磷酸二酯鍵，形成「重組質體」。'],
+      ['3. 轉型送入大腸桿菌','以氯化鈣/熱休克或電穿孔將重組質體送入大腸桿菌內。'],
+      ['4. 含抗生素培養基篩選','質體攜帶抗抗生素基因，唯有成功轉型的細菌能在含抗生素培養基上存活！']
+    ];
+    st.innerHTML = `<div class="card">
+      <div class="seg-group" style="margin-bottom:10px;">${steps.map((s,idx)=>`<button class="seg-btn ${sv.recStep===idx?'active':''}" onclick="sv.recStep=${idx};renderSimStage();">步驟 ${idx+1}</button>`).join('')}</div>
+      <div class="svg-stage"><div class="svg-stage-title"><span>8. 重組 DNA 與基因轉殖流程</span><span>${steps[sv.recStep][0]}</span></div>
+      <svg viewBox="0 0 460 160">
+        <circle cx="150" cy="80" r="45" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="${sv.recStep===0?'220 60':'none'}"/>
+        <path d="M 182,48 A 45 45 0 0 1 182,112" fill="none" stroke="#f43f5e" stroke-width="8" opacity="${sv.recStep>=1?1:0.25}"/>
+        <text x="150" y="84" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">${sv.recStep===0?'質體切口':'重組質體'}</text>
+        <rect x="260" y="38" width="160" height="84" rx="40" fill="#059669" opacity="${sv.recStep>=2?0.7:0.15}" stroke="#34d399" stroke-width="2"/>
+        <text x="340" y="84" fill="#fff" font-size="12" text-anchor="middle" font-weight="bold">${sv.recStep>=3?'✅ 存活菌落':'大腸桿菌宿主'}</text>
+      </svg></div>
+      <div class="calc-steps"><strong>${steps[sv.recStep][0]}：</strong>${steps[sv.recStep][1]}</div></div>`;
+  } else if (i === 8) {
+    // 9. 天擇三型態
+    const sels = [
+      { n:'方向性天擇', p:'M 130,175 Q 290,175 340,45 Q 385,175 420,175', ex:'工業革命黑樺尺蛾比例上升、細菌抗藥性演化（平均值向一端偏移）。' },
+      { n:'穩定性天擇', p:'M 120,175 Q 195,175 230,30 Q 265,175 340,175', ex:'人類嬰兒出生體重（過輕過重存活率低，中間型最有利）。' },
+      { n:'分裂性天擇', p:'M 60,175 Q 120,45 180,175 Q 230,165 280,175 Q 340,45 400,175', ex:'非洲黑腹裂籽雀（大喙與小喙皆有利，中間型被淘汰，易導致種化）。' }
+    ];
+    const s = sels[sv.sel];
+    st.innerHTML = `<div class="card">
+      <div class="svg-stage"><div class="svg-stage-title"><span>9. 天擇三型態族群分布比較</span><span>虛線=原族群｜實線=天擇後</span></div>
+      <svg viewBox="0 0 460 195">
+        <path d="M 60,175 Q 170,175 230,45 Q 290,175 400,175" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <path d="${s.p}" fill="none" stroke="#10b981" stroke-width="3.5"/>
+      </svg></div>
+      <div class="ctrl-box" style="margin-top:10px;"><div class="seg-group">${sels.map((x,idx)=>`<button class="seg-btn ${sv.sel===idx?'active':''}" onclick="sv.sel=${idx};renderSimStage();">${x.n}</button>`).join('')}</div>
+      <div style="font-size:13px;font-weight:700;color:var(--primary);">${s.n}：${s.ex}</div></div></div>`;
+  } else if (i === 9) {
+    // 10. 演化樹旋轉
+    const r = sv.treeRot;
+    st.innerHTML = `<div class="card">
+      <div class="svg-stage"><div class="svg-stage-title"><span>10. 親緣關係樹（演化樹）節點旋轉實驗</span><span>旋轉節點後，親緣關係 100% 不變！</span></div>
+      <svg viewBox="0 0 460 190">
+        <line x1="60" y1="160" x2="230" y2="160" stroke="#94a3b8" stroke-width="3"/>
+        <line x1="120" y1="160" x2="120" y2="45" stroke="#38bdf8" stroke-width="3"/>
+        <line x1="230" y1="160" x2="340" y2="95" stroke="#10b981" stroke-width="3"/>
+        <line x1="340" y1="95" x2="285" y2="45" stroke="#10b981" stroke-width="3"/>
+        <line x1="340" y1="95" x2="395" y2="45" stroke="#10b981" stroke-width="3"/>
+        <circle cx="340" cy="95" r="7" fill="#fbbf24"/>
+        <text x="120" y="32" fill="#38bdf8" font-size="13" text-anchor="middle" font-weight="bold">🐟 魚類</text>
+        <text x="285" y="32" fill="#34d399" font-size="13" text-anchor="middle" font-weight="bold">${r?'🦍 黑猩猩':'🧑 人類'}</text>
+        <text x="395" y="32" fill="#34d399" font-size="13" text-anchor="middle" font-weight="bold">${r?'🧑 人類':'🦍 黑猩猩'}</text>
+        <text x="340" y="122" fill="#fbbf24" font-size="11" text-anchor="middle">共同祖先節點</text>
+      </svg></div>
+      <div class="ctrl-box" style="margin-top:10px;"><button class="btn-primary" onclick="sv.treeRot=!sv.treeRot;renderSimStage();">🔄 旋轉人類與黑猩猩的共同祖先節點</button>
+      <div style="font-size:13px;color:var(--text-2);">學測核心：無論人類寫在左或右，人類與黑猩猩共享最近的共同祖先節點，兩者親緣關係完全不變！</div></div></div>`;
+  } else if (i === 10) {
+    // 11. 細胞與病毒對照
+    const feats = [
+      { n:'具有核膜', hit:[1,1,0,0,0] }, { n:'具有核糖體', hit:[1,1,1,1,0] },
+      { n:'含肽聚糖細胞壁', hit:[0,0,1,0,0] }, { n:'具有粒線體', hit:[1,1,0,0,0] },
+      { n:'DNA 與 RNA 並存', hit:[1,1,1,1,0] }, { n:'可獨立代謝', hit:[1,1,1,1,0] }
+    ];
+    const orgs = ['動物細胞','植物細胞','細菌(原核)','古菌(原核)','病毒(非細胞)'];
+    const f = feats[sv.feat];
+    st.innerHTML = `<div class="card">
+      <div class="seg-group" style="margin-bottom:12px;">${feats.map((x,idx)=>`<button class="seg-btn ${sv.feat===idx?'active':''}" onclick="sv.feat=${idx};renderSimStage();">${x.n}</button>`).join('')}</div>
+      <div class="stat-grid four">${orgs.map((o, idx)=>`<div class="stat-box" style="border-color:${f.hit[idx]?'var(--primary)':'var(--border-soft)'};"><div class="k">${o}</div><div class="v" style="color:${f.hit[idx]?'var(--primary)':'var(--rose)'};">${f.hit[idx]?'✅ 具備':'❌ 無'}</div></div>`).join('')}</div></div>`;
+  } else {
+    // 12. 族群成長 J vs S
+    const K = sv.popK, yK = 185 - K * 1.5;
+    st.innerHTML = `<div class="card">
+      <div class="svg-stage"><div class="svg-stage-title"><span>12. 族群成長曲線：J 型(理想) vs S 型(環境阻力)</span><span>環境負載力 K = ${K}｜成長最快點 K/2 = ${K/2}</span></div>
+      <svg viewBox="0 0 460 200">
+        <line x1="40" y1="${yK}" x2="420" y2="${yK}" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="380" y="${yK-6}" fill="#fbbf24" font-size="11" font-weight="bold">負載力 K=${K}</text>
+        <path d="M 40,180 Q 160,175 240,25" fill="none" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <path d="M 40,180 C 160,180 180,${yK} 420,${yK}" fill="none" stroke="#10b981" stroke-width="3.5"/>
+        <text x="250" y="38" fill="#fb7185" font-size="11">J型(無限制)</text>
+        <text x="350" y="${yK+18}" fill="#34d399" font-size="11" font-weight="bold">S型(受環境阻力)</text>
+      </svg></div>
+      <div class="ctrl-box" style="margin-top:10px;"><div class="ctrl-row"><label><span>調整環境負載力 K：${K}</span><span>達 K/2 (${K/2}) 時族群成長速率最快</span></label>
+      <input type="range" min="40" max="100" step="10" value="${K}" oninput="sv.popK=+this.value;renderSimStage();"></div></div></div>`;
+  }
+}
+
+// ============================================================================
+// MODULE 3: 🔥 LAB 1 - 分裂對決盤 (有絲 vs 減數 2n=4)
+// ============================================================================
+const DIV_STEPS = [
+  { name:'1. 間期 G1（複製前）', mit:'2n=4｜4條染色體｜2a', mei:'2n=4｜4條染色體｜2a', trap:'兩者在間期 G1 完全相同：皆為 2n=4、DNA=2a、無二分體。' },
+  { name:'2. S期 DNA 複製後', mit:'2n=4｜4二分體｜4a', mei:'2n=4｜4二分體｜4a', trap:'DNA 加倍為 4a，但姐妹染色分體共用中節，染色體條數仍為 4 條！' },
+  { name:'3. 中期 vs 減數I中期', mit:'單排排列於赤道板', mei:'同源染色體成對排列赤道板', trap:'最大關鍵差異：有絲中期「單排」，減I中期「成對（四分體）排列」！' },
+  { name:'4. 後期 vs 減數I後期', mit:'姐妹染色分體分離', mei:'同源染色體分離（套數減半！）', trap:'減I後期「中節不分裂」，同源染色體各奔兩極，是 2n ➔ n 的關鍵！' },
+  { name:'5. 末期 vs 減數I末期', mit:'2 個子細胞 (2n, 2a)', mei:'2 個子細胞 (n=2, 2a)', trap:'減I末期產生的子細胞套數已減半為 n，但每條染色體仍為二分體 (2a)。' },
+  { name:'6. 完成 vs 減數II末期', mit:'2 個 2n 體細胞 (2a)', mei:'4 個 n 單倍體配子 (1a)', trap:'減II後期姐妹染色分體分離，最終產生 4 個基因組合不同的 n 配子 (1a)。' }
+];
+
+function renderDivLab(step) {
+  document.getElementById('divSlider').value = step;
+  const s = DIV_STEPS[step];
+  document.getElementById('divStageBadge').textContent = s.name;
+  document.getElementById('divStepLbl').textContent = s.name;
+  document.getElementById('mitInfo').textContent = s.mit;
+  document.getElementById('meiInfo').textContent = s.mei;
+
+  // 繪製精簡清晰的 2n=4 染色體 SVG
+  const drawMit = () => {
+    if (step === 0) return `<circle cx="190" cy="115" r="78" fill="#0f172a" stroke="#10b981" stroke-width="2.5"/><line x1="155" y1="80" x2="155" y2="150" stroke="#38bdf8" stroke-width="5"/><line x1="175" y1="80" x2="175" y2="150" stroke="#fb7185" stroke-width="5"/><line x1="205" y1="95" x2="205" y2="135" stroke="#38bdf8" stroke-width="5"/><line x1="225" y1="95" x2="225" y2="135" stroke="#fb7185" stroke-width="5"/>`;
+    if (step === 1 || step === 2) return `<circle cx="190" cy="115" r="78" fill="#0f172a" stroke="#10b981" stroke-width="2.5"/>${step===2?'<line x1="190" y1="35" x2="190" y2="195" stroke="#475569" stroke-dasharray="4 3"/>':''}<g stroke-width="4"><path d="M180,55 L200,75 M200,55 L180,75" stroke="#38bdf8"/><path d="M180,85 L200,105 M200,85 L180,105" stroke="#fb7185"/><path d="M183,120 L197,134 M197,120 L183,134" stroke="#38bdf8"/><path d="M183,150 L197,164 M197,150 L183,164" stroke="#fb7185"/></g>`;
+    if (step === 3) return `<ellipse cx="190" cy="115" rx="95" ry="72" fill="#0f172a" stroke="#10b981" stroke-width="2.5"/><g stroke-width="4"><line x1="130" y1="65" x2="130" y2="95" stroke="#38bdf8"/><line x1="130" y1="105" x2="130" y2="135" stroke="#fb7185"/><line x1="130" y1="145" x2="130" y2="165" stroke="#38bdf8"/><line x1="250" y1="65" x2="250" y2="95" stroke="#38bdf8"/><line x1="250" y1="105" x2="250" y2="135" stroke="#fb7185"/><line x1="250" y1="145" x2="250" y2="165" stroke="#38bdf8"/></g>`;
+    return `<circle cx="115" cy="115" r="55" fill="#0f172a" stroke="#10b981" stroke-width="2.5"/><circle cx="265" cy="115" r="55" fill="#0f172a" stroke="#10b981" stroke-width="2.5"/><text x="115" y="120" fill="#34d399" font-size="13" text-anchor="middle" font-weight="bold">2n=4 (2a)</text><text x="265" y="120" fill="#34d399" font-size="13" text-anchor="middle" font-weight="bold">2n=4 (2a)</text>`;
+  };
+  const drawMei = () => {
+    if (step <= 1) return drawMit().replace(/#10b981/g, '#38bdf8');
+    if (step === 2) return `<circle cx="190" cy="115" r="78" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/><line x1="190" y1="35" x2="190" y2="195" stroke="#475569" stroke-dasharray="4 3"/><g stroke-width="4"><path d="M160,70 L180,90 M180,70 L160,90" stroke="#38bdf8"/><path d="M200,70 L220,90 M220,70 L200,90" stroke="#fb7185"/><path d="M164,130 L178,144 M178,130 L164,144" stroke="#38bdf8"/><path d="M202,130 L216,144 M216,130 L202,144" stroke="#fb7185"/></g>`;
+    if (step === 3) return `<ellipse cx="190" cy="115" rx="95" ry="72" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/><g stroke-width="4"><path d="M120,75 L140,95 M140,75 L120,95" stroke="#38bdf8"/><path d="M124,130 L138,144 M138,130 L124,144" stroke="#38bdf8"/><path d="M240,75 L260,95 M260,75 L240,95" stroke="#fb7185"/><path d="M244,130 L258,144 M258,130 L244,144" stroke="#fb7185"/></g>`;
+    if (step === 4) return `<circle cx="115" cy="115" r="55" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/><circle cx="265" cy="115" r="55" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/><text x="115" y="120" fill="#38bdf8" font-size="13" text-anchor="middle" font-weight="bold">n=2 (2a)</text><text x="265" y="120" fill="#fb7185" font-size="13" text-anchor="middle" font-weight="bold">n=2 (2a)</text>`;
+    return [70,150,230,310].map((x,idx)=>`<circle cx="${x}" cy="115" r="34" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><text x="${x}" y="119" fill="${idx<2?'#38bdf8':'#fb7185'}" font-size="11" text-anchor="middle" font-weight="bold">n=2(1a)</text>`).join('');
+  };
+
+  document.getElementById('mitSvg').innerHTML = drawMit();
+  document.getElementById('meiSvg').innerHTML = drawMei();
+  document.getElementById('divStats').innerHTML = `
+    <div class="stat-box"><div class="k">有絲分裂狀態</div><div class="v">${s.mit}</div></div>
+    <div class="stat-box"><div class="k">減數分裂狀態</div><div class="v" style="color:var(--blue);">${s.mei}</div></div>
+    <div class="stat-box" style="grid-column:span 2;"><div class="k">⚠️ 學測陷阱提醒</div><div class="v" style="color:var(--rose);font-size:13px;">${s.trap}</div></div>
+  `;
+}
+
+// ============================================================================
+// MODULE 3: 🔥 LAB 2 - 家族譜系圖遺傳診斷室 (5 關)
+// ============================================================================
+const PED_LEVELS = [
+  { id:0, title:'第 1 關｜無中生有（白化症）', q:'圖中第一代正常父母生出第二代患病女兒，請判斷此遺傳疾病最可能的遺傳模式？',
+    o:['常染色體隱性遺傳','常染色體顯性遺傳','X 連鎖隱性遺傳','X 連鎖顯性遺傳'], a:0,
+    exp:'正常父母生出患病子女＝「無中生有」必為隱性！又患病者為「女兒」但父親正常，排除 X 連鎖隱性（女病父必病），故必為「常染色體隱性」！',
+    svg:`<svg viewBox="0 0 360 150"><line x1="130" y1="40" x2="230" y2="40" stroke="#94a3b8" stroke-width="2"/><line x1="180" y1="40" x2="180" y2="75" stroke="#94a3b8" stroke-width="2"/><line x1="120" y1="75" x2="240" y2="75" stroke="#94a3b8" stroke-width="2"/><line x1="120" y1="75" x2="120" y2="100" stroke="#94a3b8" stroke-width="2"/><line x1="240" y1="75" x2="240" y2="100" stroke="#94a3b8" stroke-width="2"/><rect x="108" y="24" width="32" height="32" fill="#0f172a" stroke="#fff" stroke-width="2"/><circle cx="230" cy="40" r="16" fill="#0f172a" stroke="#fff" stroke-width="2"/><rect x="104" y="100" width="32" height="32" fill="#0f172a" stroke="#fff" stroke-width="2"/><circle cx="240" cy="116" r="16" fill="#e11d48" stroke="#fff" stroke-width="2"/><text x="240" y="146" fill="#fb7185" font-size="11" text-anchor="middle">患病女兒</text></svg>` },
+  { id:1, title:'第 2 關｜有中生無（亨丁頓舞蹈症）', q:'第一代皆患病的父母生出第二代正常女兒，此遺傳模式為何？',
+    o:['常染色體隱性遺傳','常染色體顯性遺傳','X 連鎖隱性遺傳','Y 連鎖遺傳'], a:1,
+    exp:'患病父母生出正常子女＝「有中生無」必為顯性！又父親患病但女兒正常，排除 X 連鎖顯性（父病女必病），故必為「常染色體顯性」！',
+    svg:`<svg viewBox="0 0 360 150"><line x1="130" y1="40" x2="230" y2="40" stroke="#94a3b8" stroke-width="2"/><line x1="180" y1="40" x2="180" y2="75" stroke="#94a3b8" stroke-width="2"/><line x1="120" y1="75" x2="240" y2="75" stroke="#94a3b8" stroke-width="2"/><line x1="120" y1="75" x2="120" y2="100" stroke="#94a3b8" stroke-width="2"/><line x1="240" y1="75" x2="240" y2="100" stroke="#94a3b8" stroke-width="2"/><rect x="108" y="24" width="32" height="32" fill="#e11d48" stroke="#fff" stroke-width="2"/><circle cx="230" cy="40" r="16" fill="#e11d48" stroke="#fff" stroke-width="2"/><rect x="104" y="100" width="32" height="32" fill="#e11d48" stroke="#fff" stroke-width="2"/><circle cx="240" cy="116" r="16" fill="#0f172a" stroke="#fff" stroke-width="2"/><text x="240" y="146" fill="#34d399" font-size="11" text-anchor="middle">正常女兒</text></svg>` },
+  { id:2, title:'第 3 關｜母病子必病（紅綠色盲）', q:'圖中患病母親與正常父親結婚，所生兒子皆患病、女兒皆正常，此為何種遺傳？',
+    o:['常染色體顯性','X 連鎖隱性遺傳','X 連鎖顯性遺傳','粒線體遺傳'], a:1,
+    exp:'完全符合 X 連鎖隱性特徵：母親 XᵃXᵃ 必將 Xᵃ 傳給兒子(XᵃY 患病)，父親將 Xᴬ 傳給女兒(XᴬXᵃ 正常帶因)。',
+    svg:`<svg viewBox="0 0 360 150"><line x1="130" y1="40" x2="230" y2="40" stroke="#94a3b8" stroke-width="2"/><line x1="180" y1="40" x2="180" y2="75" stroke="#94a3b8" stroke-width="2"/><line x1="120" y1="75" x2="240" y2="75" stroke="#94a3b8" stroke-width="2"/><line x1="120" y1="75" x2="120" y2="100" stroke="#94a3b8" stroke-width="2"/><line x1="240" y1="75" x2="240" y2="100" stroke="#94a3b8" stroke-width="2"/><rect x="108" y="24" width="32" height="32" fill="#0f172a" stroke="#fff" stroke-width="2"/><circle cx="230" cy="40" r="16" fill="#e11d48" stroke="#fff" stroke-width="2"/><rect x="104" y="100" width="32" height="32" fill="#e11d48" stroke="#fff" stroke-width="2"/><circle cx="240" cy="116" r="16" fill="#0f172a" stroke="#fff" stroke-width="2"/><text x="120" y="146" fill="#fb7185" font-size="11" text-anchor="middle">患病兒子</text></svg>` },
+  { id:3, title:'第 4 關｜父病女必病（抗維生素D佝僂症）', q:'患病父親與正常母親結婚，所有女兒皆患病、所有兒子皆正常，最符合？',
+    o:['X 連鎖隱性','X 連鎖顯性遺傳','常染色體隱性','Y 連鎖遺傳'], a:1,
+    exp:'父親 XᴬY 必將 Xᴬ 傳給所有女兒(XᴬXᵃ 患病)，將 Y 傳給兒子(XᵃY 正常)，為標準「X 連鎖顯性」。',
+    svg:`<svg viewBox="0 0 360 150"><line x1="130" y1="40" x2="230" y2="40" stroke="#94a3b8" stroke-width="2"/><line x1="180" y1="40" x2="180" y2="75" stroke="#94a3b8" stroke-width="2"/><line x1="120" y1="75" x2="240" y2="75" stroke="#94a3b8" stroke-width="2"/><line x1="120" y1="75" x2="120" y2="100" stroke="#94a3b8" stroke-width="2"/><line x1="240" y1="75" x2="240" y2="100" stroke="#94a3b8" stroke-width="2"/><rect x="108" y="24" width="32" height="32" fill="#e11d48" stroke="#fff" stroke-width="2"/><circle cx="230" cy="40" r="16" fill="#0f172a" stroke="#fff" stroke-width="2"/><rect x="104" y="100" width="32" height="32" fill="#0f172a" stroke="#fff" stroke-width="2"/><circle cx="240" cy="116" r="16" fill="#e11d48" stroke="#fff" stroke-width="2"/><text x="240" y="146" fill="#fb7185" font-size="11" text-anchor="middle">患病女兒</text></svg>` },
+  { id:4, title:'第 5 關｜ABO 血型家族推算', q:'父親 A 型、母親 B 型，已生下一個 O 型兒子，請問他們下一胎生出「AB 型」的機率為？',
+    o:['0%','25% (1/4)','50% (1/2)','75% (3/4)'], a:1,
+    exp:'因已生出 O 型(ii)，推知父母必皆為異型合子 Iᴬi × Iᴮi，故下一胎生出 AB 型(IᴬIᴮ)機率為 1/4 (25%)。',
+    svg:`<svg viewBox="0 0 360 150"><line x1="130" y1="40" x2="230" y2="40" stroke="#94a3b8" stroke-width="2"/><line x1="180" y1="40" x2="180" y2="100" stroke="#94a3b8" stroke-width="2"/><rect x="108" y="24" width="32" height="32" fill="#0284c7" stroke="#fff" stroke-width="2"/><text x="124" y="45" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">A</text><circle cx="230" cy="40" r="16" fill="#059669" stroke="#fff" stroke-width="2"/><text x="230" y="45" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">B</text><rect x="164" y="100" width="32" height="32" fill="#d97706" stroke="#fff" stroke-width="2"/><text x="180" y="121" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">O</text></svg>` }
+];
+let pedPick = {};
+function renderPed() {
+  const cnt = Object.keys(app.pedCleared).filter(k => app.pedCleared[k]).length;
+  document.getElementById('pedProgressBadge').textContent = `已通關 ${cnt} / ${PED_LEVELS.length} 關`;
+  document.getElementById('pedChips').innerHTML = PED_LEVELS.map((lv, i) =>
+    `<button class="chip ${app.pedLevel===i?'active':''}" onclick="app.pedLevel=${i};renderPed();">${app.pedCleared[i]?'✅ ':''}第 ${i+1} 關</button>`
+  ).join('');
+  const lv = PED_LEVELS[app.pedLevel], ch = pedPick[lv.id], done = ch !== undefined, ok = ch === lv.a;
+  document.getElementById('pedStage').innerHTML = `<div class="card">
+    <h2 style="font-size:15.5px;font-weight:900;margin-bottom:8px;">${lv.title}</h2>
+    <div class="svg-stage" style="max-width:440px;margin:0 auto 12px;"><div class="svg-stage-title"><span>方＝男｜圓＝女｜實心＝患病</span></div>${lv.svg}</div>
+    <div style="font-size:14.5px;font-weight:800;margin-bottom:10px;">${lv.q}</div>
+    ${lv.o.map((opt, oi)=>{
+      let cls = ''; if (done) { if (oi === lv.a) cls = 'ok'; else if (oi === ch) cls = 'bad'; }
+      return `<button class="q-opt ${cls}" ${done?'disabled':''} onclick="pedPick[${lv.id}]=${oi};if(${oi}===${lv.a}){app.pedCleared[${lv.id}]=true;saveApp();}renderPed();">(${String.fromCharCode(65+oi)}) ${opt}</button>`;
+    }).join('')}
+    ${done ? `<div style="margin-top:8px;">${renderMiniWin('ped-exp-'+lv.id, ok?'core':'trap', ok?'✅ 診斷正確':'❌ 診斷有誤', [['推理詳解', lv.exp]], false, false)}</div>` : ''}
+  </div>`;
+}
+
+// ============================================================================
+// MODULE 3: 🔥 LAB 3 - 30 O/X TRAP FLASHCARDS
+// ============================================================================
+const OX_CARDS = [
+  { id:'b1', u:'u1', q:'虎克用自製顯微鏡觀察軟木栓薄片時，看到的是完整的活植物細胞。', ans:false, exp:'虎克看到的是「死細胞的細胞壁」空腔！' },
+  { id:'b2', u:'u1', q:'原核細胞沒有核膜與膜狀胞器，因此細胞內完全沒有核糖體。', ans:false, exp:'原核細胞雖無膜狀胞器，但有無膜的「核糖體」以合成蛋白質！' },
+  { id:'b3', u:'u1', q:'植物細胞置於清水中（低張溶液）會因大量吸水而漲破。', ans:false, exp:'植物細胞有堅韌的「細胞壁」保護，只會膨脹產生膨壓，不會漲破！' },
+  { id:'b4', u:'u1', q:'使用複式顯微鏡換成高倍物鏡後，只能調整細調節輪不可轉粗調節輪。', ans:true, exp:'正確！以免壓破玻片標本或損壞高倍物鏡。' },
+  { id:'b5', u:'u1', q:'主動運輸須消耗 ATP，能將物質由低濃度送往高濃度處。', ans:true, exp:'正確！逆濃度梯度運輸須靠載體蛋白與 ATP。' },
+  { id:'b6', u:'u2', q:'酵素在 0°C 低溫環境下會永久變性，即使回到 37°C 也無法恢復活性。', ans:false, exp:'低溫只是暫時降低活性（可逆）；「高溫」才會破壞結構造成不可逆變性！' },
+  { id:'b7', u:'u2', q:'光合作用釋放的氧氣(O₂)，其氧原子全部來自於二氧化碳(CO₂)。', ans:false, exp:'大魔王陷阱！釋放的 O₂ 全部來自光反應中「水分子(H₂O)」的光解！' },
+  { id:'b8', u:'u2', q:'固碳反應（舊稱暗反應）在夜晚無光時進行速率最快。', ans:false, exp:'固碳反應需消耗光反應產生的 ATP 與 NADPH，白天有光時最旺盛！' },
+  { id:'b9', u:'u2', q:'人體骨骼肌劇烈運動缺氧進行乳酸發酵時，會同時產生大量二氧化碳。', ans:false, exp:'乳酸發酵只產生乳酸與 2 ATP，「不產生 CO₂」；酒精發酵才會產 CO₂！' },
+  { id:'b10', u:'u2', q:'發酵作用全程都在細胞質中進行，不需進入粒線體。', ans:true, exp:'正確！僅淨得 2 ATP。' },
+  { id:'b11', u:'u3', q:'細胞週期 S 期完成 DNA 複製後，細胞內的染色體條數立刻加倍為 4n。', ans:false, exp:'複製後姐妹染色分體仍由同一中節相連，染色體條數不變（仍為 2n），僅 DNA 含量加倍！' },
+  { id:'b12', u:'u3', q:'減數分裂 I 後期發生「同源染色體分離」，使子細胞染色體套數由 2n 減半為 n。', ans:true, exp:'正確！這是套數減半的關鍵時期。' },
+  { id:'b13', u:'u3', q:'在洋蔥根尖有絲分裂觀察實驗中，視野下比例最多的細胞處於「中期」。', ans:false, exp:'間期占細胞週期 90% 以上，故視野中以「間期」細胞最多；中期只是觀察染色體最佳時期。' },
+  { id:'b14', u:'u3', q:'高等植物細胞沒有中心粒，因此無法形成紡錘絲進行有絲分裂。', ans:false, exp:'高等植物雖無中心粒，但仍可由細胞兩極形成紡錘絲完成分裂！' },
+  { id:'b15', u:'u3', q:'減數分裂 II 開始前，細胞會再進行一次 DNA 複製。', ans:false, exp:'減數分裂全程只在減I前的間期複製「一次」DNA，減II前不複製！' },
+  { id:'b16', u:'u4', q:'人類 ABO 血型有 3 種對偶基因，因此單一正常人身上可同時帶有 3 個血型基因。', ans:false, exp:'人是二倍體，單一個體最多只能攜帶其中 2 個對偶基因！' },
+  { id:'b17', u:'u4', q:'在家族譜系圖中，正常父母生出患病女兒，即可確定此病為「常染色體隱性」。', ans:true, exp:'正確！無中生有必隱性，女病父正常排除 X 隱，必為常染隱性。' },
+  { id:'b18', u:'u4', q:'兩對位於「同一對同源染色體」上的基因，雜交後 F₂ 仍必符合 9:3:3:1 比例。', ans:false, exp:'位於同一對染色體上的連鎖基因不適用自由配合律！' },
+  { id:'b19', u:'u4', q:'多基因遺傳（如人類身高、膚色）在族群中常呈現連續的常態分布（鐘形曲線）。', ans:true, exp:'正確！多對基因累加效應加上環境影響。' },
+  { id:'b20', u:'u4', q:'紅綠色盲為 X 連鎖隱性遺傳，因此女性患病機率通常高於男性。', ans:false, exp:'男性僅一條 X 染色體（XᵃY 即患病），男性患病率遠高於女性！' },
+  { id:'b21', u:'u5', q:'赫雪與蔡斯實驗中，用放射性硫(³⁵S)標記噬菌體的 DNA。', ans:false, exp:'³⁵S 標記「蛋白質外殼」；³²P 才標記「DNA」！' },
+  { id:'b22', u:'u5', q:'雙股 DNA 中，若腺嘌呤(A)占 20%，則胞嘧啶(C)必占 30%。', ans:true, exp:'正確！A=T=20%，剩餘 60% 由 G=C 平分，故 C=30%。' },
+  { id:'b23', u:'u5', q:'一個 mRNA 密碼子可能同時對應多種不同的胺基酸。', ans:false, exp:'相反！多種密碼子可對應同一種胺基酸，但「一個密碼子只對應一種胺基酸」！' },
+  { id:'b24', u:'u5', q:'原核生物因無核膜阻隔，可以同時進行轉錄與轉譯作用。', ans:true, exp:'正確！真核生物則須先在細胞核轉錄後再到細胞質轉譯。' },
+  { id:'b25', u:'u5', q:'基因內缺失 1 個核苷酸造成的移碼突變，通常比單一鹼基置換的點突變危害更大。', ans:true, exp:'正確！移碼會導致後續所有密碼子閱讀框錯亂。' },
+  { id:'b26', u:'u6', q:'長期濫用抗生素會「誘導」細菌產生抗藥性突變。', ans:false, exp:'大魔王陷阱！抗藥突變是隨機原本就存在的，抗生素只是「天擇篩選」！' },
+  { id:'b27', u:'u6', q:'達爾文天擇說認為，演化的基本單位是「個體」而非「族群」。', ans:false, exp:'演化的基本單位是「族群」（等位基因頻率的改變）！' },
+  { id:'b28', u:'u6', q:'三域分類系統中，古菌域與真核域的親緣關係比古菌與細菌更接近。', ans:true, exp:'正確！分子證據顯示古菌與真核共享較近共同祖先。' },
+  { id:'b29', u:'u6', q:'服用抗生素可以有效殺死引發流感或新冠肺炎的病毒。', ans:false, exp:'抗生素只對細菌有效，對非細胞的「病毒完全無效」！' },
+  { id:'b30', u:'u6', q:'將演化樹上任一共同祖先節點旋轉 180°，各物種間的親緣關係完全不變。', ans:true, exp:'正確！判讀親緣要看共同祖先節點，不看左右排列距離。' }
+];
+let oxDeck = [...OX_CARDS], oxIdx = 0, oxAnswered = false, oxLastOk = false;
+function buildOXDeck(f) {
+  app.oxFilter = f;
+  oxDeck = f === 'all' ? [...OX_CARDS] : f === 'wrong' ? OX_CARDS.filter(c => app.oxWrong[c.id]) : OX_CARDS.filter(c => c.u === f);
+  oxIdx = 0; oxAnswered = false; renderOXChips(); renderOXCard();
+}
+function shuffleOX() { oxDeck = [...oxDeck].sort(() => Math.random() - 0.5); oxIdx = 0; oxAnswered = false; renderOXCard(); }
+function resetOX() { app.oxHistory = {}; app.oxWrong = {}; app.oxStreak = 0; saveApp(); buildOXDeck('all'); }
+function renderOXChips() {
+  const wc = Object.keys(app.oxWrong).filter(k => app.oxWrong[k]).length;
+  const list = [{id:'all',l:`全部(${OX_CARDS.length})`},{id:'wrong',l:`❌錯題(${wc})`},...UNITS.map(u=>({id:u.id,l:u.name}))];
+  document.getElementById('oxChips').innerHTML = list.map(c => `<button class="chip ${app.oxFilter===c.id?'active':''}" onclick="buildOXDeck('${c.id}')">${c.l}</button>`).join('');
+}
+function answerOX(v) {
+  if (oxAnswered || !oxDeck.length) return;
+  const c = oxDeck[oxIdx]; oxAnswered = true; oxLastOk = (v === c.ans);
+  app.oxHistory[c.id] = oxLastOk;
+  if (oxLastOk) { delete app.oxWrong[c.id]; app.oxStreak++; if (app.oxStreak > app.oxBestStreak) app.oxBestStreak = app.oxStreak; }
+  else { app.oxWrong[c.id] = true; app.oxStreak = 0; }
+  saveApp(); renderOXChips(); renderOXCard();
+}
+function nextOX() { if (!oxDeck.length) return; oxIdx = (oxIdx + 1) % oxDeck.length; oxAnswered = false; renderOXCard(); }
+function renderOXCard() {
+  const keys = Object.keys(app.oxHistory), ok = keys.filter(k => app.oxHistory[k]).length;
+  document.getElementById('oxProg').textContent = oxDeck.length ? `${oxIdx+1} / ${oxDeck.length}` : '0 / 0';
+  document.getElementById('oxAcc').textContent = keys.length ? Math.round((ok/keys.length)*100) + '%' : '--%';
+  document.getElementById('oxStreak').textContent = `${app.oxStreak} / ${app.oxBestStreak}`;
+  const root = document.getElementById('oxCardRoot');
+  if (!oxDeck.length) { root.innerHTML = `<div class="fc-card" style="text-align:center;color:var(--text-2);">🎉 目前無錯題！</div>`; return; }
+  const c = oxDeck[oxIdx];
+  root.innerHTML = `<div class="fc-card ${oxAnswered?(oxLastOk?'res-ok':'res-bad'):''}">
+    <div style="display:flex;justify-content:space-between;align-items:center;"><span class="mw-badge core">${UNITS.find(u=>u.id===c.u).name}</span>
+    ${oxAnswered?`<span class="mw-badge ${oxLastOk?'core':'trap'}">${oxLastOk?'✅ 答對':'❌ 踩雷（正解：'+(c.ans?'O':'X')+'）'}</span>`:`<span style="font-size:11.5px;color:var(--text-3);font-weight:700;">鍵盤：O / X / Enter</span>`}</div>
+    <div class="fc-q">${c.q}</div>
+    <div class="fc-actions">
+      <button class="ox-btn btn-o" ${oxAnswered?'disabled':''} onclick="answerOX(true)">⭕ 正確 (O)</button>
+      <button class="ox-btn btn-x" ${oxAnswered?'disabled':''} onclick="answerOX(false)">❌ 陷阱 (X)</button>
+    </div>
+    ${oxAnswered ? `<div style="margin-top:12px;">${renderMiniWin('ox-exp', oxLastOk?'core':'trap', '💡 解析', [['核心觀念', c.exp]], false, false)}</div><button class="fc-next-btn" onclick="nextOX()">下一題 ➔</button>` : ''}
+  </div>`;
+}
+document.addEventListener('keydown', e => {
+  if (app.tab !== 'lab' || app.labSub !== 'ox' || e.target.closest('input,select,textarea')) return;
+  const k = e.key.toLowerCase();
+  if (!oxAnswered) { if (k === 'o') answerOX(true); else if (k === 'x') answerOX(false); }
+  else if (k === 'enter' || k === 'arrowright' || k === ' ') { e.preventDefault(); nextOX(); }
+});
+
+// ============================================================================
+// MODULE 3: 🔥 LAB 4 - 5 CALCULATORS & GOLDEN NUMBERS
+// ============================================================================
+const CALC_TABS = ['1. 顯微鏡視野','2. 分裂染色體/DNA','3. 查加夫鹼基比例','4. 轉錄轉譯換算','5. 孟德爾機率速算'];
+function renderCalcTabs() {
+  document.getElementById('calcTabs').innerHTML = CALC_TABS.map((t, i) =>
+    `<button class="chip ${app.calcTab===i?'active':''}" onclick="app.calcTab=${i};renderCalcTabs();renderCalcBody();">${t}</button>`
+  ).join('');
+}
+function renderCalcBody() {
+  const b = document.getElementById('calcBody'), t = app.calcTab;
+  if (t === 0) {
+    b.innerHTML = `<div class="field-row"><div class="field"><label>原倍率 M₁</label><input id="bc0a" type="number" value="100" oninput="runBC0()"></div><div class="field"><label>新倍率 M₂</label><input id="bc0b" type="number" value="400" oninput="runBC0()"></div><div class="field"><label>原視野直徑 (μm)</label><input id="bc0d" type="number" value="1600" oninput="runBC0()"></div></div><div id="bc0o" class="calc-steps"></div>`;
+    runBC0();
+  } else if (t === 1) {
+    b.innerHTML = `<div class="field-row"><div class="field"><label>體細胞染色體數 (2n)</label><input id="bc1n" type="number" step="2" value="46" oninput="runBC1()"></div><div class="field"><label>G1期 DNA 相對量 (2a)</label><input id="bc1a" type="number" value="2" oninput="runBC1()"></div></div><div id="bc1o" class="calc-steps"></div>`;
+    runBC1();
+  } else if (t === 2) {
+    b.innerHTML = `<div class="field-row"><div class="field"><label>雙股 DNA 中 A 的比例 (%)</label><input id="bc2a" type="number" min="1" max="49" value="22" oninput="runBC2()"></div></div><div id="bc2o" class="calc-steps"></div>`;
+    runBC2();
+  } else if (t === 3) {
+    b.innerHTML = `<div class="field-row"><div class="field"><label>多肽鏈胺基酸數量 (個)</label><input id="bc3n" type="number" min="1" value="100" oninput="runBC3()"></div></div><div id="bc3o" class="calc-steps"></div>`;
+    runBC3();
+  } else {
+    b.innerHTML = `<div class="field-row"><div class="field"><label>雜交組合</label><select id="bc4m" onchange="runBC4()"><option value="0">Aa × Aa (單性狀)</option><option value="1">AaBb × AaBb (雙性狀獨立)</option><option value="2">AaBb × aabb (雙性狀試交)</option></select></div></div><div id="bc4o" class="calc-steps"></div>`;
+    runBC4();
+  }
+}
+function runBC0(){ const m1=+document.getElementById('bc0a').value||100, m2=+document.getElementById('bc0b').value||400, d=+document.getElementById('bc0d').value||1600, r=m2/m1; document.getElementById('bc0o').innerHTML=`倍率變 <b>${r.toFixed(1)} 倍</b> ➔ 新視野直徑 = <b>${(d/r).toFixed(0)} μm</b>｜視野面積變為原來的 <b>1/${(r*r).toFixed(0)}</b>`; }
+function runBC1(){ const n2=+document.getElementById('bc1n').value||46, a2=+document.getElementById('bc1a').value||2; document.getElementById('bc1o').innerHTML=`S期複製後：<b>${n2} 條</b>染色體、DNA=<b>${a2*2}</b>｜減I末期：<b>${n2/2} 條</b>、DNA=<b>${a2}</b>｜配子：<b>${n2/2} 條</b>、DNA=<b>${a2/2}</b>`; }
+function runBC2(){ const a=Math.max(1,Math.min(49,+document.getElementById('bc2a').value||22)), g=50-a; document.getElementById('bc2o').innerHTML=`A = T = <b>${a}%</b>｜G = C = <b>${g}%</b>｜(A+G)/(T+C) = <b>1</b>｜G+C = <b>${g*2}%</b>（G+C 越高三氫鍵越多，DNA 越耐熱！）`; }
+function runBC3(){ const n=+document.getElementById('bc3n').value||100; document.getElementById('bc3o').innerHTML=`至少需 mRNA 密碼子 <b>${n}</b> 個（含終止密碼子為 ${n+1} 個）➔ 至少需 mRNA 鹼基 <b>${n*3}</b> 個 ➔ 雙股 DNA 鹼基共 <b>${n*6}</b> 個！`; }
+function runBC4(){ const v=+document.getElementById('bc4m').value; const t=['顯性(A_) 3/4 (75%)｜隱性(aa) 1/4 (25%)｜異型合子(Aa) 1/2 (50%)','雙顯(A_B_) 9/16｜單顯(A_bb 或 aaB_) 各 3/16｜雙隱(aabb) 1/16','四種表現型 A_B_ : A_bb : aaB_ : aabb = 1 : 1 : 1 : 1（各 25%）'][v]; document.getElementById('bc4o').innerHTML=t; }
+
+const GOLD_WINS = [
+  { id:'bg1', k:'core', t:'🔬 單元一｜細胞構造黃金數字', it:[['生理食鹽水濃度','0.9% NaCl（與人體紅血球等張）。'],['載物台測微器','每小格固定為 10 μm (0.01 mm)。']] },
+  { id:'bg2', k:'form', t:'⚡ 單元二｜能量代謝黃金數字', it:[['ATP 產量比較','有氧呼吸 30~32 ATP｜發酵作用僅 2 ATP。'],['酵素最適 pH','胃蛋白酶 pH 2｜唾液澱粉酶 pH 7｜胰蛋白酶 pH 8。']] },
+  { id:'bg3', k:'trap', t:'🧬 單元三｜細胞分裂黃金比例', it:[['減數分裂 DNA','2a (G1) ➔ 4a (S期後) ➔ 2a (減I末) ➔ 1a (減II末)。'],['人類染色體','體細胞 2n=46（22對體+1對性）；配子 n=23。']] },
+  { id:'bg4', k:'mech', t:'🩸 單元四｜遺傳必背比例', it:[['孟德爾經典比','單性狀 3:1｜雙性狀 9:3:3:1｜中間型 1:2:1。'],['譜系口訣','無中生有必隱性；有中生無必顯性。']] },
+  { id:'bg5', k:'exp',  t:'🧪 單元五｜分子生物黃金公式', it:[['密碼子總數','4³ = 64 種（AUG 起始；UAA/UAG/UGA 終止）。'],['查加夫法則','雙股 DNA 中 A=T、G=C，A+G = T+C = 50%。']] },
+  { id:'bg6', k:'core', t:'🌿 單元六｜演化生態黃金指標', it:[['三域系統','細菌域、古菌域、真核域（古菌較近真核）。'],['族群成長最快點','S 型成長曲線在 K/2 時成長速率最快。']] }
+];
+function renderGoldGrid() { document.getElementById('goldGrid').innerHTML = GOLD_WINS.map(w => renderMiniWin(w.id, w.k, w.t, w.it)).join(''); }
+
+// ============================================================================
+// MODULE 4: ⚖️ 18 COMPARISON TABLES (首欄凍結)
+// ============================================================================
+const CMP_DATA = [
+  { u:'u1', t:'1. 原核細胞 vs 真核細胞', h:['項目','原核細胞','真核細胞'], r:[['核膜/膜狀胞器','無核膜、無膜狀胞器','有核膜、有多種膜狀胞器'],['核糖體/DNA','有核糖體｜環狀裸露DNA','有核糖體｜線狀DNA+組蛋白']] },
+  { u:'u1', t:'2. 動物細胞 vs 植物細胞構造', h:['項目','動物細胞','高等植物細胞'], r:[['細胞壁/葉綠體','無細胞壁、無葉綠體','有纖維素細胞壁、有葉綠體'],['中心粒/溶體','有中心粒、有溶體','無中心粒、由大液泡取代溶體']] },
+  { u:'u1', t:'3. 光學顯微鏡 vs 電子顯微鏡', h:['項目','光學顯微鏡','電子顯微鏡'], r:[['光源/觀察活體','可見光｜可觀察活細胞','電子束｜須真空僅觀察死樣本'],['解析度/倍率','約 1000~1500x','數十萬倍，可看病毒與核糖體']] },
+  { u:'u1', t:'4. 被動運輸 vs 主動運輸 vs 胞吞胞吐', h:['方式','被動運輸','主動運輸','胞吞/胞吐'], r:[['方向/耗能','高➔低｜不耗ATP','低➔高｜耗ATP','大分子囊泡｜耗ATP'],['實例','O₂、CO₂、水通道','鈉鉀幫浦、根毛吸礦物','白血球吞噬、分泌蛋白']] },
+  { u:'u2', t:'5. 光反應 vs 固碳反應（卡爾文循環）', h:['項目','光反應','固碳反應'], r:[['場所','葉綠體類囊體膜','葉綠體基質'],['產物','O₂(來自H₂O)、ATP、NADPH','葡萄糖 (消耗CO₂、ATP、NADPH)']] },
+  { u:'u2', t:'6. 有氧呼吸 vs 酒精發酵 vs 乳酸發酵', h:['方式','有氧呼吸','酒精發酵','乳酸發酵'], r:[['場所','細胞質＋粒線體','僅細胞質','僅細胞質'],['產物/ATP','CO₂+H₂O｜30~32 ATP','酒精+CO₂｜2 ATP','乳酸(無CO₂)｜2 ATP']] },
+  { u:'u3', t:'7. 有絲分裂 vs 減數分裂 (I & II)', h:['項目','有絲分裂','減數分裂'], r:[['複製/分裂次數','複製1次、分裂1次','複製1次、分裂2次'],['子細胞/聯會','2個 2n 相同｜無聯會','4個 n 配子｜減I前期聯會互換']] },
+  { u:'u3', t:'8. 染色質 vs 染色體 vs 姐妹染色分體 vs 同源染色體', h:['名詞','定義與關鍵特徵'], r:[['染色質 vs 染色體','同為DNA+組蛋白，間期鬆散稱染色質、分裂期濃縮稱染色體'],['姐妹染色分體','S期複製產生、共用同一中節、基因完全相同'],['同源染色體','一條來自父方一條來自母方，大小形狀同、基因未必相同']] },
+  { u:'u4', t:'9. 中間型 vs 等顯性 vs 多基因遺傳', h:['類型','特徵與代表實例'], r:[['中間型(不完全顯性)','異型合子表現中間性狀（紫茉莉粉紅花），F₂比 1:2:1'],['等顯性(複對偶)','兩種顯性同時表現（人類 ABO 血型 AB 型）'],['多基因遺傳','多對基因累加決定，呈連續鐘形常態分布（身高、膚色）']] },
+  { u:'u4', t:'10. 家族譜系圖四大遺傳模式判別口訣', h:['模式','核心判別口訣'], r:[['常染隱性','無中生有，且患病女兒的父親正常'],['常染顯性','有中生無，且患病父親的女兒正常'],['X 連鎖隱性','男多於女；母病子必病、女病父必病'],['X 連鎖顯性','女多於男；父病女必病、子病母必病']] },
+  { u:'u5', t:'11. DNA vs RNA 構造與功能', h:['項目','DNA','RNA'], r:[['股數/五碳糖','雙股螺旋｜去氧核糖','單股｜核糖'],['含氮鹼基','A、T、C、G','A、U、C、G（無T）']] },
+  { u:'u5', t:'12. 複製 vs 轉錄 vs 轉譯比較', h:['過程','DNA 複製','轉錄','轉譯'], r:[['模板/產物','DNA雙股 ➔ DNA','DNA模板股 ➔ mRNA','mRNA ➔ 多肽鏈(蛋白)'],['真核場所','細胞核','細胞核','細胞質(核糖體)']] },
+  { u:'u5', t:'13. 點突變 vs 移碼突變', h:['類型','點突變 (鹼基置換)','移碼突變 (插入/缺失)'], r:[['影響範圍','僅影響單一密碼子(同義/錯義/無義)','後續所有閱讀框全部錯亂'],['危害程度','通常較小（同義突變無影響）','通常極大，蛋白質失去功能']] },
+  { u:'u6', t:'14. 拉馬克用進廢退 vs 達爾文天擇說', h:['項目','拉馬克 (錯誤)','達爾文天擇說 (正確)'], r:[['變異來源','環境誘導、用進廢退後天獲得','族群內原本就隨機存在個體變異'],['演化機制','獲得性遺傳','環境篩選，適者生存繁衍']] },
+  { u:'u6', t:'15. 同源構造 vs 同功構造 vs 痕跡器官', h:['構造','演化意義與實例'], r:[['同源構造','共同祖先＋趨異演化（人手、鯨鰭、鳥翼）'],['同功構造','無近緣共祖＋趨同演化（鳥翼、昆蟲翅）'],['痕跡器官','祖先發達但現今退化（人類盲腸、鯨魚後肢骨）']] },
+  { u:'u6', t:'16. 三域系統（細菌 / 古菌 / 真核）比較', h:['特徵','細菌域','古菌域','真核域'], r:[['核膜/肽聚糖','無核膜｜有肽聚糖','無核膜｜無肽聚糖','有核膜｜無肽聚糖'],['親緣關係','最早分支','與真核域較接近','與古菌域較接近']] },
+  { u:'u6', t:'17. 病毒 vs 細菌 vs 真菌比較', h:['項目','病毒','細菌','真菌(酵母/黴菌)'], r:[['細胞/核糖體','非細胞｜無核糖體','原核｜有核糖體','真核｜有核糖體'],['抗生素有效？','❌ 完全無效','✅ 有效','❌ 須用抗真菌藥']] },
+  { u:'u6', t:'18. 三大生物多樣性層次與保育', h:['層次','定義與意義'], r:[['遺傳多樣性','同種生物不同個體的基因差異（決定適應環境與抗病力）'],['物種多樣性','區域內物種豐富度與均勻度'],['生態系多樣性','棲地與生態系類型多樣（如濕地、珊瑚礁、高山森林）']] }
+];
+
+function renderCmp() {
+  document.getElementById('cmpChips').innerHTML =
+    `<button class="chip ${app.cmpUnit==='all'?'active':''}" onclick="app.cmpUnit='all';renderCmp();">全部 (18組)</button>` +
+    UNITS.map(u => `<button class="chip ${app.cmpUnit===u.id?'active':''}" onclick="app.cmpUnit='${u.id}';renderCmp();">${u.name}</button>`).join('');
+  const q = app.search;
+  const list = CMP_DATA.map((c, idx) => ({ ...c, idx })).filter(c => (app.cmpUnit==='all'||c.u===app.cmpUnit) && (!q || (c.t+c.r.flat().join('')).toLowerCase().includes(q)));
+  document.getElementById('cmpList').innerHTML = list.length ? list.map(c => {
+    const isFav = !!app.favs.cmp[c.idx];
+    return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+      <div style="font-size:14.5px;font-weight:900;">${c.t}</div>
+      <button class="fav-btn ${isFav?'active':''}" onclick="toggleFav('cmp',${c.idx})">${isFav?'⭐':'☆'}</button>
+    </div><div class="tbl-wrap"><table class="cmp-table"><thead><tr>${c.h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${c.r.map(row=>`<tr>${row.map(cell=>`<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+  }).join('') : `<div class="card" style="text-align:center;color:var(--text-2);">🔍 找不到符合的比較表。</div>`;
+}
+
+// ============================================================================
+// MODULE 5: ✍️ 36 SINGLE + 9 LIT/MULTI + 15-MIN MOCK EXAM
+// ============================================================================
+const QUIZ_DATA = [
+  // u1 (6)
+  { id:'q1', u:'u1', lv:'b', q:'下列哪一種構造同時存在於大腸桿菌（原核）與人類口腔皮膜細胞（真核）中？', o:['粒線體','核膜','核糖體','高基氏體'], a:2, e:'原核細胞無核膜與膜狀胞器，但皆具備無膜的「核糖體」。' },
+  { id:'q2', u:'u1', lv:'b', q:'使用複式顯微鏡由 100 倍切換至 400 倍時，視野直徑與亮度的變化為何？', o:['直徑變 1/4、變暗','直徑變 4 倍、變亮','直徑變 1/16、變暗','皆不變'], a:0, e:'倍率增 4 倍，視野直徑變 1/4、面積變 1/16、進光量減少故變暗。' },
+  { id:'q3', u:'u1', lv:'b', q:'將紅血球與洋蔥表皮細胞同時放入蒸餾水中，兩者最可能出現的現象分別為何？', o:['皆漲破','紅血球漲破、洋蔥膨脹不破','皆質離','皆不變'], a:1, e:'植物細胞有細胞壁保護，低張溶液中僅膨脹產生膨壓不會漲破。' },
+  { id:'q4', u:'u1', lv:'a', q:'分泌性蛋白質（如胰島素）在細胞內合成並分泌至細胞外的正確路徑為？', o:['核糖體➔粗糙內質網➔高基氏體➔胞吐','粒線體➔高基氏體➔溶體➔胞吞','高基氏體➔平滑內質網➔核糖體','溶體➔粗糙內質網➔細胞膜'], a:0, e:'內膜系統分泌路徑：核糖體 ➔ 粗糙內質網 ➔ 運輸囊泡 ➔ 高基氏體 ➔ 分泌囊泡 ➔ 胞吐。' },
+  { id:'q5', u:'u1', lv:'a', q:'關於細胞膜上的跨膜運輸，下列哪一種方式須消耗 ATP 且逆濃度梯度？', o:['簡單擴散','促進擴散','滲透作用','主動運輸'], a:3, e:'主動運輸耗 ATP，可將物質由低濃度送往高濃度。' },
+  { id:'q6', u:'u1', lv:'b', q:'高等植物細胞中「不具備」下列哪一種胞器或構造？', o:['粒線體','葉綠體','中心粒','高基氏體'], a:2, e:'高等植物無中心粒，但仍可在分裂時形成紡錘絲。' },
+  // u2 (6)
+  { id:'q7', u:'u2', lv:'b', q:'關於酵素的催化特性，下列敘述何者正確？', o:['提高反應活化能','0°C 會永久變性','100°C 煮沸會不可逆變性','反應後立即分解消耗'], a:2, e:'酵素降低活化能、可重複使用；低溫可逆抑制、高溫不可逆變性。' },
+  { id:'q8', u:'u2', lv:'b', q:'光合作用所釋放的氧氣(O₂)，其氧原子直接來自於下列何者？', o:['二氧化碳','水分子','葡萄糖','葉綠素'], a:1, e:'光反應中水分子光解產生氧氣。' },
+  { id:'q9', u:'u2', lv:'a', q:'若將綠色植物移至完全黑暗的暗室中，葉綠體內的「固碳反應」會如何變化？', o:['速率加倍','維持不變','因缺乏 ATP 與 NADPH 而逐漸停止','轉為產生氧氣'], a:2, e:'固碳反應需消耗光反應產生的 ATP 與 NADPH，無光時會停止。' },
+  { id:'q10', u:'u2', lv:'b', q:'人體骨骼肌在劇烈衝刺缺氧時，進行發酵作用的主要場所與產物為何？', o:['粒線體、酒精+CO₂','細胞質、乳酸(無CO₂)','細胞質、酒精+CO₂','粒線體、乳酸'], a:1, e:'肌肉乳酸發酵於細胞質進行，產物為乳酸與 2 ATP，不產 CO₂。' },
+  { id:'q11', u:'u2', lv:'a', q:'下列哪一種酵素的最適作用酸鹼值約在 pH 2 左右？', o:['唾液澱粉酶','胃蛋白酶','胰蛋白酶','過氧化氫酶'], a:1, e:'胃液呈強酸性，胃蛋白酶最適 pH 約為 2。' },
+  { id:'q12', u:'u2', lv:'b', q:'發酵作用（酒精或乳酸發酵）每分解 1 分子葡萄糖，淨產生的 ATP 數量約為？', o:['2 個','18 個','32 個','38 個'], a:0, e:'發酵作用僅靠糖解作用淨得 2 ATP。' },
+  // u3 (6)
+  { id:'q13', u:'u3', lv:'b', q:'某二倍體生物體細胞 2n=16，在細胞週期 S 期完成 DNA 複製後，染色體條數為？', o:['8 條','16 條','32 條','64 條'], a:1, e:'姐妹染色分體共用同一中節，染色體條數仍為 16 條（僅 DNA 加倍）。' },
+  { id:'q14', u:'u3', lv:'b', q:'減數分裂過程中，染色體套數由 2n 減半為 n 發生在下列哪一時期？', o:['間期 S 期','減數分裂 I 後期/末期','減數分裂 II 中期','減數分裂 II 後期'], a:1, e:'減I後期同源染色體分離，使套數由 2n 減半為 n。' },
+  { id:'q15', u:'u3', lv:'a', q:'在洋蔥根尖有絲分裂觀察實驗中，視野下數量最多的細胞處於哪一個時期？', o:['間期','前期','中期','後期'], a:0, e:'間期占細胞週期 90% 以上，故視野中最多。' },
+  { id:'q16', u:'u3', lv:'b', q:'有絲分裂過程中，最適合用來觀察染色體數目與形態的時期為？', o:['間期','前期','中期','末期'], a:2, e:'中期染色體最濃縮且整齊排列於赤道板上。' },
+  { id:'q17', u:'u3', lv:'a', q:'同源染色體「聯會」形成四分體並可能發生互換，出現於？', o:['有絲分裂前期','減數分裂 I 前期','減數分裂 II 前期','間期 G2'], a:1, e:'聯會與互換是減數分裂 I 前期的專屬特徵。' },
+  { id:'q18', u:'u3', lv:'b', q:'若某細胞 G1 期 DNA 含量為 2a，則經過完整減數分裂產生的單一配子 DNA 含量為？', o:['4a','2a','1a','0.5a'], a:2, e:'2a ➔ 4a(S期) ➔ 2a(減I末) ➔ 1a(減II末)。' },
+  // u4 (6)
+  { id:'q19', u:'u4', lv:'b', q:'欲檢驗一株高莖豌豆的基因型是 TT 還是 Tt，最直接的方法是將其與何者雜交（試交）？', o:['TT','Tt','tt','任意高莖'], a:2, e:'試交是與隱性純合子 (tt) 雜交。' },
+  { id:'q20', u:'u4', lv:'b', q:'紫茉莉紅花(RR)與白花(rr)雜交，子代全為粉紅花(Rr)，此屬於何種遺傳？', o:['完全顯性','中間型遺傳(不完全顯性)','性聯遺傳','多基因遺傳'], a:1, e:'異型合子表現中間性狀稱為中間型遺傳。' },
+  { id:'q21', u:'u4', lv:'a', q:'一對夫婦血型分別為 A 型與 B 型，已生下一名 O 型小孩，下一胎生出 O 型的機率為？', o:['0%','25%','50%','75%'], a:1, e:'親代必為 Iᴬi × Iᴮi，生出 ii(O型) 機率為 1/4 (25%)。' },
+  { id:'q22', u:'u4', lv:'a', q:'正常父母生出一名患病女兒，則此遺傳疾病必為？', o:['常染色體隱性','常染色體顯性','X 連鎖隱性','X 連鎖顯性'], a:0, e:'無中生有必隱性，女病父正常排除 X 隱，必為常染隱性。' },
+  { id:'q23', u:'u4', lv:'b', q:'人類身高、膚色在族群中呈現連續鐘形常態分布，屬於何種遺傳？', o:['單基因完全顯性','複對偶基因','多基因遺傳','Y 連鎖遺傳'], a:2, e:'多對基因累加決定呈現連續分布。' },
+  { id:'q24', u:'u4', lv:'a', q:'色盲母親(XᵃXᵃ)與正常父親(XᴬY)結婚，所生兒子的患病機率為？', o:['0%','25%','50%','100%'], a:3, e:'兒子唯一一條 X 來自母親(Xᵃ)，故兒子 100% 患病。' },
+  // u5 (6)
+  { id:'q25', u:'u5', lv:'b', q:'赫雪與蔡斯利用噬菌體感染細菌的實驗中，用來標記 DNA 的放射性同位素為何？', o:['³⁵S','³²P','¹⁴C','¹⁸O'], a:1, e:'DNA 含磷不含硫，故用 ³²P 標記 DNA；³⁵S 標記蛋白質。' },
+  { id:'q26', u:'u5', lv:'b', q:'一段雙股 DNA 分子中，若鳥糞嘌呤(G)占 32%，則胸腺嘧啶(T)占多少百分比？', o:['18%','32%','36%','64%'], a:0, e:'G=C=32%，A+T=36%，故 T=18%。' },
+  { id:'q27', u:'u5', lv:'a', q:'若 DNA 模板股序列為 3\'-TAC-5\'，則轉錄出的 mRNA 密碼子序列為？', o:['5\'-ATG-3\'','5\'-AUG-3\'','5\'-UAC-3\'','5\'-GUA-3\''], a:1, e:'RNA 以 U 取代 T，互補配對為 5\'-AUG-3\'（起始密碼子）。' },
+  { id:'q28', u:'u5', lv:'b', q:'製作重組 DNA 時，用來切割質體與目標基因以產生互補黏性端的酵素為？', o:['DNA 聚合酶','RNA 聚合酶','限制酶','DNA 連接酶'], a:2, e:'限制酶負責專一性切割，DNA 連接酶負責接合。' },
+  { id:'q29', u:'u5', lv:'a', q:'下列哪一種突變最容易導致後續整段胺基酸序列完全錯亂？', o:['同義點突變','錯義點突變','缺失 1 個核苷酸（移碼）','缺失 3 個核苷酸'], a:2, e:'非 3 的倍數插入或缺失會造成移碼突變。' },
+  { id:'q30', u:'u5', lv:'b', q:'進行 PCR 聚合酶連鎖反應時，經過 4 個循環後，目標 DNA 數量會增幅為原來的幾倍？', o:['4 倍','8 倍','16 倍','32 倍'], a:2, e:'每循環加倍，2⁴ = 16 倍。' },
+  // u6 (6)
+  { id:'q31', u:'u6', lv:'b', q:'關於細菌產生抗藥性的正確演化解釋為？', o:['抗生素誘導細菌突變','族群原本就有抗藥突變個體，經抗生素篩選存活','細菌用進廢退獲得','抗生素破壞細菌核膜'], a:1, e:'突變隨機先存在，天擇（抗生素）僅負責篩選。' },
+  { id:'q32', u:'u6', lv:'b', q:'人類的手臂、鯨魚的胸鰭與鳥類的翅膀屬於？', o:['同源構造（趨異演化）','同功構造（趨同演化）','痕跡器官','無關構造'], a:0, e:'源自共同祖先的前肢構造，為同源構造。' },
+  { id:'q33', u:'u6', lv:'a', q:'在三域分類系統中，關於「古菌域」的敘述何者正確？', o:['具有核膜','細胞壁含大量肽聚糖','分子證據顯示其親緣較接近真核域','屬於病毒的一種'], a:2, e:'古菌無核膜、無肽聚糖，但親緣關係較接近真核域。' },
+  { id:'q34', u:'u6', lv:'b', q:'關於病毒的敘述，下列何者正確？', o:['具有核糖體','同時含有 DNA 與 RNA','可用抗生素有效治療','為絕對寄生的非細胞生物'], a:3, e:'病毒非細胞、無核糖體、僅含 DNA 或 RNA 擇一、抗生素無效。' },
+  { id:'q35', u:'u6', lv:'a', q:'S 型族群成長曲線中，族群「成長速率最快」出現在個體數約為？', o:['接近 0','K / 2','K（環境負載力）','2K'], a:1, e:'邏輯斯成長在 N = K/2 時成長速率最快。' },
+  { id:'q36', u:'u6', lv:'b', q:'臺灣大甲溪上游的「櫻花鉤吻鮭」屬於哪一類珍貴保育物種？', o:['外來入侵種','冰河孑遺特有種','人工基因轉殖魚','深海熱泉魚類'], a:1, e:'櫻花鉤吻鮭為臺灣特有冰河孑遺魚類。' }
+];
+
+const LIT_GROUPS = [
+  { title:'📑 素養題組一｜CRISPR 基因編輯與新冠 mRNA 疫苗', passage:'新冠 mRNA 疫苗將編碼病毒棘蛋白(Spike protein)的 mRNA 包覆於脂質奈米顆粒中送入人體細胞，利用宿主細胞內的核糖體轉譯出棘蛋白以誘發免疫反應；而 CRISPR-Cas9 則透過引導 RNA (gRNA) 辨識特定 DNA 序列並進行精準切割。',
+    qs:[
+      { id:'l1', q:'新冠 mRNA 疫苗進入人體細胞後，主要在何處進行轉譯產生棘蛋白？', o:['細胞核內','細胞質的核糖體','粒線體基質','溶體內'], a:1, e:'mRNA 直接在細胞質核糖體進行轉譯，不會進入細胞核改變人類 DNA。' },
+      { id:'l2', q:'CRISPR-Cas9 系統中，負責精準配對並定位目標 DNA 序列的分子是？', o:['Cas9 蛋白','引導 RNA (gRNA)','DNA 連接酶','限制酶'], a:1, e:'gRNA 透過鹼基互補配對定位，Cas9 負責切割。' },
+      { id:'l3', q:'為何抗生素無法用來治療新冠肺炎？', o:['病毒沒有細胞壁與核糖體','病毒繁殖太慢','病毒屬於真核生物','抗生素只能殺死真菌'], a:0, e:'抗生素針對細菌細胞壁或核糖體作用，對病毒完全無效。' }
+    ]
+  },
+  { title:'📑 素養題組二｜臺灣櫻花鉤吻鮭與演化樹分析', passage:'櫻花鉤吻鮭原為迴游性魚類，冰河時期隨寒流南下進入臺灣溪流，冰期結束後因氣溫升高與地殼隆起受困於高冷的七家灣溪，成為陸封型特有種。',
+    qs:[
+      { id:'l4', q:'櫻花鉤吻鮭受困於高冷溪流與海洋族群隔絕，此種阻礙基因交流的機制稱為？', o:['地理隔離','行為隔離','機械隔離','轉型作用'], a:0, e:'地形與水溫阻隔使兩族群無法相遇交配，為地理隔離。' },
+      { id:'l5', q:'若要保護櫻花鉤吻鮭避免因族群過小而滅絕，最須維持其哪一層次的多樣性以保有抗病與適應力？', o:['遺傳多樣性','外來種多樣性','抗生素多樣性','病毒多樣性'], a:0, e:'遺傳(基因)多樣性決定族群面對環境變遷與疾病的存活率。' },
+      { id:'l6', q:'在親緣關係樹中，將櫻花鉤吻鮭與其近親的共同祖先節點旋轉 180°，其親緣關係會？', o:['變遠','變近','完全不變','變成同功構造'], a:2, e:'旋轉節點不改變任何物種間的親緣關係。' }
+    ]
+  }
+];
+
+const MULTI_QS = [
+  { id:'m1', q:'【五選多】下列哪些胞器具有「雙層膜」構造？（應選 3 項）', o:['細胞核','高基氏體','粒線體','葉綠體','溶體'], a:[0,2,3], e:'雙層膜胞器為細胞核、粒線體、葉綠體；高基氏體與溶體為單層膜。' },
+  { id:'m2', q:'【五選多】下列哪些過程發生在「減數分裂 I」期間？（應選 2 項）', o:['同源染色體聯會互換','姐妹染色分體分離','同源染色體分離','DNA 再次複製','形成 4 個單倍體配子'], a:[0,2], e:'減I前期聯會互換、減I後期同源染色體分離；姐妹染色分體分離在減II後期。' },
+  { id:'m3', q:'【五選多】關於 DNA 與 RNA 的比較，下列哪些正確？（應選 3 項）', o:['DNA 含去氧核糖','RNA 含尿嘧啶 U','兩者皆含磷酸基','DNA 通常為單股','轉譯過程需要 mRNA 與 tRNA 參與'], a:[0,1,2,4], e:'應選 A、B、C、E（本題為 4 項正確之綜合複選，DNA 通常為雙股）。' }
+];
+
+function answerQuiz(qid, oi) { app.quizAns[qid] = oi; saveApp(); renderQuiz(); }
+function resetQuiz() { app.quizAns = {}; app.litAns = {}; app.multiPick = {}; app.multiDone = {}; saveApp(); renderQuiz(); renderLit(); }
+
+function renderQuiz() {
+  document.getElementById('diagGrid').innerHTML = UNITS.map(u => {
+    const qs = QUIZ_DATA.filter(q => q.u === u.id);
+    const done = qs.filter(q => app.quizAns[q.id] !== undefined);
+    const ok = done.filter(q => app.quizAns[q.id] === q.a);
+    const pct = done.length ? Math.round((ok.length / done.length) * 100) : null;
+    const col = pct === null ? 'var(--text-3)' : pct >= 75 ? 'var(--primary)' : pct >= 50 ? 'var(--amber)' : 'var(--rose)';
+    return `<div class="stat-box"><div class="k">${u.name}</div><div class="v" style="color:${col};">${pct===null?'尚未作答':`${pct}% (${ok.length}/${done.length})`}</div></div>`;
+  }).join('');
+
+  const wc = QUIZ_DATA.filter(q => app.quizAns[q.id] !== undefined && app.quizAns[q.id] !== q.a).length;
+  const uc = QUIZ_DATA.filter(q => app.quizAns[q.id] === undefined).length;
+  const chips = [
+    { id:'all', l:`全部 (${QUIZ_DATA.length})` }, { id:'un', l:`⬜ 未作答 (${uc})` },
+    { id:'wrong', l:`❌ 錯題 (${wc})` }, { id:'b', l:'🟢 基礎必考' }, { id:'a', l:'🟠 進階素養' },
+    ...UNITS.map(u => ({ id:u.id, l:u.name }))
+  ];
+  document.getElementById('quizChips').innerHTML = chips.map(c =>
+    `<button class="chip ${app.quizFilter===c.id?'active':''}" onclick="app.quizFilter='${c.id}';renderQuiz();">${c.l}</button>`
+  ).join('');
+
+  const s = app.search;
+  const list = QUIZ_DATA.filter(q => {
+    const f = app.quizFilter;
+    if (f === 'un' && app.quizAns[q.id] !== undefined) return false;
+    if (f === 'wrong' && !(app.quizAns[q.id] !== undefined && app.quizAns[q.id] !== q.a)) return false;
+    if ((f === 'b' || f === 'a') && q.lv !== f) return false;
+    if (f.startsWith('u') && q.u !== f) return false;
+    return !s || (q.q + q.o.join('') + q.e).toLowerCase().includes(s);
+  });
+
+  document.getElementById('quizList').innerHTML = list.length ? list.map((q, idx) => {
+    const ch = app.quizAns[q.id], done = ch !== undefined, isOk = ch === q.a, isFav = !!app.favs.quiz[q.id];
+    return `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="mw-badge core">${UNITS.find(u=>u.id===q.u).name}</span><span class="mw-badge ${q.lv==='b'?'exp':'mech'}">${q.lv==='b'?'🟢 基礎':'🟠 素養'}</span></div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          ${done?`<span class="mw-badge ${isOk?'core':'trap'}">${isOk?'✅ 答對':'❌ 答錯'}</span>`:''}
+          <button class="fav-btn ${isFav?'active':''}" onclick="toggleFav('quiz','${q.id}')">${isFav?'⭐':'☆'}</button>
+        </div>
+      </div>
+      <div style="font-size:var(--fs-q);font-weight:800;margin-bottom:10px;">${idx+1}. ${q.q}</div>
+      ${q.o.map((opt, oi)=>{let cls='';if(done){if(oi===q.a)cls='ok';else if(oi===ch)cls='bad';}return `<button class="q-opt ${cls}" ${done?'disabled':''} onclick="answerQuiz('${q.id}',${oi})">(${String.fromCharCode(65+oi)}) ${opt}</button>`;}).join('')}
+      ${done ? `<div style="margin-top:8px;">${renderMiniWin('qz-'+q.id, isOk?'core':'trap', '💡 詳解小視窗', [['正解',`(${String.fromCharCode(65+q.a)}) ${q.o[q.a]}`],['解析',q.e]], false, false)}</div>` : ''}
+    </div>`;
+  }).join('') : `<div class="card" style="text-align:center;color:var(--text-2);">🎉 目前沒有符合條件的題目。</div>`;
+}
+
+function renderLit() {
+  let html = LIT_GROUPS.map(g => `
+    <div class="card">
+      <h3 style="font-size:15px;font-weight:900;color:var(--primary);margin-bottom:6px;">${g.title}</h3>
+      <div class="calc-steps" style="margin:0 0 12px 0;">${g.passage}</div>
+      ${g.qs.map((q, qi) => {
+        const ch = app.litAns[q.id], done = ch !== undefined, ok = ch === q.a;
+        return `<div style="margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border-soft);">
+          <div style="font-size:var(--fs-q);font-weight:800;margin-bottom:8px;">(${qi+1}) ${q.q}</div>
+          ${q.o.map((opt, oi)=>{let cls='';if(done){if(oi===q.a)cls='ok';else if(oi===ch)cls='bad';}return `<button class="q-opt ${cls}" ${done?'disabled':''} onclick="app.litAns['${q.id}']=${oi};saveApp();renderLit();">(${String.fromCharCode(65+oi)}) ${opt}</button>`;}).join('')}
+          ${done?`<div style="font-size:12.5px;font-weight:700;color:${ok?'var(--primary)':'var(--rose)'};">${ok?'✅ 正確！':'❌ 錯誤！'} ${q.e}</div>`:''}
+        </div>`;
+      }).join('')}
+    </div>
+  `).join('');
+
+  html += MULTI_QS.map(m => {
+    const picks = app.multiPick[m.id] || [], done = !!app.multiDone[m.id];
+    const ok = done && picks.length === m.a.length && m.a.every(x => picks.includes(x));
+    return `<div class="card">
+      <div style="font-size:var(--fs-q);font-weight:800;margin-bottom:10px;">${m.q}</div>
+      ${m.o.map((opt, oi) => {
+        const sel = picks.includes(oi);
+        let cls = sel ? 'selected' : '';
+        if (done) { if (m.a.includes(oi)) cls = 'ok'; else if (sel) cls = 'bad'; }
+        return `<button class="q-opt ${cls}" ${done?'disabled':''} onclick="toggleMulti('${m.id}',${oi})">${sel?'☑️':'⬜'} (${String.fromCharCode(65+oi)}) ${opt}</button>`;
+      }).join('')}
+      ${!done ? `<button class="btn-primary" style="margin-top:6px;" onclick="app.multiDone['${m.id}']=true;saveApp();renderLit();">✅ 提交多選批改</button>` :
+      `<div style="margin-top:8px;">${renderMiniWin('mq-'+m.id, ok?'core':'trap', ok?'✅ 完全正確':'❌ 未全對', [['正解', m.a.map(x=>String.fromCharCode(65+x)).join('、')], ['解析', m.e]], false, false)}</div>`}
+    </div>`;
+  }).join('');
+  document.getElementById('litList').innerHTML = html;
+}
+function toggleMulti(mid, oi) {
+  const arr = app.multiPick[mid] || [];
+  const idx = arr.indexOf(oi);
+  if (idx >= 0) arr.splice(idx, 1); else arr.push(oi);
+  app.multiPick[mid] = arr; renderLit();
+}
+
+// 15-MINUTE MOCK EXAM
+let mock = { active:false, done:false, qs:[], ans:{}, cur:0, sec:900, timer:null };
+function startMock() {
+  if (mock.timer) clearInterval(mock.timer);
+  const picked = [];
+  UNITS.forEach(u => {
+    const pool = QUIZ_DATA.filter(q => q.u === u.id).sort(() => Math.random() - 0.5);
+    picked.push(...pool.slice(0, 3));
+  });
+  mock = { active:true, done:false, qs:picked.sort(()=>Math.random()-0.5).slice(0,15), ans:{}, cur:0, sec:900, timer:null };
+  mock.timer = setInterval(() => {
+    mock.sec--;
+    if (mock.sec <= 0) submitMock();
+    else { const el = document.getElementById('mockTime'); if (el) el.textContent = `${String(Math.floor(mock.sec/60)).padStart(2,'0')}:${String(mock.sec%60).padStart(2,'0')}`; }
+  }, 1000);
+  renderMock();
+}
+function submitMock() {
+  if (mock.timer) { clearInterval(mock.timer); mock.timer = null; }
+  mock.done = true; renderMock();
+}
+function renderMock() {
+  const st = document.getElementById('mockStage');
+  if (!mock.active) {
+    st.innerHTML = `<div class="card" style="text-align:center;padding:28px;">
+      <h2 style="font-size:17px;font-weight:900;margin-bottom:6px;">⏱️ 學測生物 15 分鐘限時模擬考</h2>
+      <p style="font-size:13px;color:var(--text-2);margin-bottom:14px;">跨六大單元均衡隨機抽取 15 題，限時 15 分鐘，交卷立即計算落點（頂標/前標/均標）與全卷詳解！</p>
+      <button class="btn-primary" onclick="startMock()">🚀 開始 15 分鐘模擬考</button></div>`;
+    return;
+  }
+  if (mock.done) {
+    const ok = mock.qs.filter((q, i) => mock.ans[i] === q.a).length;
+    const score = Math.round((ok / 15) * 100);
+    const tier = score >= 85 ? '🏆 頂標水準' : score >= 70 ? '🌟 前標水準' : score >= 55 ? '👍 均標水準' : '💪 繼續加油';
+    st.innerHTML = `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <div><h2 style="font-size:18px;font-weight:900;">模擬考成績：${score} 分（答對 ${ok} / 15 題）</h2><span class="mw-badge core">${tier}</span></div>
+        <button class="btn-primary" onclick="startMock()">🔄 重新抽題再考一次</button>
+      </div>
+      ${mock.qs.map((q, i) => {
+        const isOk = mock.ans[i] === q.a;
+        return `<div style="padding:10px 0;border-top:1px solid var(--border-soft);">
+          <div style="font-weight:800;font-size:13.5px;">${isOk?'✅':'❌'} 第 ${i+1} 題：${q.q}</div>
+          <div style="font-size:12.5px;color:var(--text-2);margin-top:3px;">正解：(${String.fromCharCode(65+q.a)}) ${q.o[q.a]}｜${q.e}</div>
+        </div>`;
+      }).join('')}
+    </div>`;
+    return;
+  }
+  const q = mock.qs[mock.cur];
+  st.innerHTML = `<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong style="font-size:14px;">⏱️ 剩餘時間：<span id="mockTime" style="color:var(--rose);">${String(Math.floor(mock.sec/60)).padStart(2,'0')}:${String(mock.sec%60).padStart(2,'0')}</span></strong>
+      <button class="btn-primary" style="background:var(--rose);" onclick="submitMock()">📩 提前交卷</button>
+    </div>
+    <div class="mock-grid">${mock.qs.map((_, i)=>`<button class="mock-num ${i===mock.cur?'cur':mock.ans[i]!==undefined?'done':''}" onclick="mock.cur=${i};renderMock();">${i+1}</button>`).join('')}</div>
+    <div style="font-size:var(--fs-q);font-weight:800;margin-bottom:10px;">第 ${mock.cur+1} 題：${q.q}</div>
+    ${q.o.map((opt, oi)=>`<button class="q-opt ${mock.ans[mock.cur]===oi?'selected':''}" onclick="mock.ans[${mock.cur}]=${oi};renderMock();">(${String.fromCharCode(65+oi)}) ${opt}</button>`).join('')}
+    <div style="display:flex;justify-content:space-between;margin-top:10px;">
+      <button class="btn-pill" ${mock.cur===0?'disabled':''} onclick="mock.cur--;renderMock();">⬅ 上一題</button>
+      <button class="btn-primary" onclick="${mock.cur<14?'mock.cur++;renderMock();':'submitMock();'}">${mock.cur<14?'下一題 ➔':'📩 交卷計分'}</button>
+    </div>
+  </div>`;
+}
+
+// ============================================================================
+// MODULE 6: ⭐ FAVORITES RENDER
+// ============================================================================
+function renderFavs() {
+  const wIds = Object.keys(app.favs.win).filter(id => WIN_REGISTRY[id]);
+  const cIds = Object.keys(app.favs.cmp).map(Number).filter(i => CMP_DATA[i]);
+  const qIds = Object.keys(app.favs.quiz).filter(id => QUIZ_DATA.some(q => q.id === id));
+  const f = app.favFilter;
+  document.getElementById('favChips').innerHTML = [
+    { id:'all', l:`全部 (${wIds.length+cIds.length+qIds.length})` },
+    { id:'win', l:`📌 知識 (${wIds.length})` }, { id:'cmp', l:`⚖️ 比較 (${cIds.length})` }, { id:'quiz', l:`✍️ 題目 (${qIds.length})` }
+  ].map(x => `<button class="chip ${f===x.id?'active':''}" onclick="app.favFilter='${x.id}';renderFavs();">${x.l}</button>`).join('');
+
+  let html = '';
+  if ((f==='all'||f==='win') && wIds.length) {
+    html += `<div class="card"><div style="font-size:14.5px;font-weight:900;margin-bottom:10px;">📌 已收藏知識小視窗</div><div class="mw-grid">` +
+      wIds.map(id => { const w = WIN_REGISTRY[id]; return renderMiniWin(id, w.type, w.title, w.items, true, true); }).join('') + `</div></div>`;
+  }
+  if ((f==='all'||f==='cmp') && cIds.length) {
+    html += cIds.map(ci => {
+      const c = CMP_DATA[ci];
+      return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div style="font-size:14.5px;font-weight:900;">${c.t}</div><button class="fav-btn active" onclick="toggleFav('cmp',${ci})">⭐</button></div><div class="tbl-wrap"><table class="cmp-table"><thead><tr>${c.h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${c.r.map(row=>`<tr>${row.map(cell=>`<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+    }).join('');
+  }
+  if ((f==='all'||f==='quiz') && qIds.length) {
+    html += qIds.map((qid, idx) => {
+      const q = QUIZ_DATA.find(x => x.id === qid), ch = app.quizAns[q.id], done = ch !== undefined, isOk = ch === q.a;
+      return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span class="mw-badge core">${UNITS.find(u=>u.id===q.u).name}</span><button class="fav-btn active" onclick="toggleFav('quiz','${q.id}')">⭐</button></div><div style="font-size:var(--fs-q);font-weight:800;margin-bottom:10px;">${idx+1}. ${q.q}</div>${q.o.map((opt, oi)=>{let cls='';if(done){if(oi===q.a)cls='ok';else if(oi===ch)cls='bad';}return `<button class="q-opt ${cls}" ${done?'disabled':''} onclick="answerQuiz('${q.id}',${oi});renderFavs();">(${String.fromCharCode(65+oi)}) ${opt}</button>`;}).join('')}${done?`<div style="margin-top:8px;">${renderMiniWin('fqz-'+q.id, isOk?'core':'trap', '💡 詳解', [['正解',`(${String.fromCharCode(65+q.a)}) ${q.o[q.a]}`],['解析',q.e]], false, false)}</div>`:''}</div>`;
+    }).join('');
+  }
+  document.getElementById('favList').innerHTML = html || `<div class="card" style="text-align:center;color:var(--text-2);padding:26px;">⭐ 目前尚無收藏項目！點擊各卡片右上角的「☆」即可加入考前衝刺清單。</div>`;
+}
+
+// ============================================================================
+// BOOTSTRAP
+// ============================================================================
+window.addEventListener('DOMContentLoaded', () => {
+  try {
+    loadApp();
+    applyTheme();
+    setFontSize(app.fontSize || 'md');
+    updateCountdown();
+    updateFavBadge();
+    setMode(app.mode || 'deep');
+    renderSimChips(); renderSimStage();
+    renderDivLab(0);
+    document.getElementById('divTipsRoot').innerHTML = renderMiniWin('div-tips', 'trap', '⚠️ 分裂對決必背考點', [
+      ['染色體條數看「中節」','S期複製後中節未分裂，條數不變（仍 2n=4），DNA 由 2a 變 4a。'],
+      ['套數減半在減數 I','減I後期同源染色體分離（2n ➔ n），減II後期姐妹染色分體分離（維持 n）。']
+    ]);
+    renderPed();
+    buildOXDeck('all');
+    renderCalcTabs(); renderCalcBody(); renderGoldGrid();
+    renderCmp(); renderQuiz(); renderLit(); renderMock();
+  } catch (e) { console.error(e); }
+});
+</script>
+</body>
+</html>
